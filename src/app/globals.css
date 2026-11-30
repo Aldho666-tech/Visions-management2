@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-light: #F8F7F4;
+  --color-brand-primary: #171717;
+  --color-brand-secondary: #666666;
+  --color-brand-gold: #C79B63;
+  --color-brand-dark: #262626;
+  --color-brand-border: #D8D8D8;
+  --font-heading: "Basis Grotesque Arabic Pro", "Basis Grotesque Pro", "Basis Grotesque", var(--font-jakarta), system-ui, sans-serif;
+  --font-body: "Basis Grotesque Arabic Pro", "Basis Grotesque Pro", "Basis Grotesque", var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-instrument), Georgia, serif;
+}
+
+html {
+  background-color: #F8F7F4;
+  color: #171717;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #F8F7F4;
+  color: #171717;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+  font-weight: 300;
+}
+
+::selection {
+  background-color: rgba(199, 155, 99, 0.28);
+  color: inherit;
+}
+
+/* Small section label used across the site */
+.eyebrow {
+  display: block;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Scroll reveal: one gentle fade-up, runs once (see Reveal component) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Logo / word ticker, pure CSS */
+@keyframes ticker-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.ticker-track {
+  animation: ticker-x var(--ticker-duration, 40s) linear infinite;
+}
+.ticker-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .ticker-track { animation: none; }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
