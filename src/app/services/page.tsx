@@ -7,6 +7,7 @@ import ParallaxFlowSection from "@/components/ui/ParallaxFlowSection";
 import PageHeroBanner from "@/components/ui/PageHeroBanner";
 import ServicesSection from "@/components/sections/ServicesSection";
 import WhyUsSection from "@/components/sections/WhyUsSection";
+import PreviousProjectsSection from "@/components/sections/PreviousProjectsSection";
 import CtaSection from "@/components/sections/CtaSection";
 import Footer from "@/components/Footer";
 import ProjectModal from "@/components/Modals/ProjectModal";
@@ -43,6 +44,12 @@ export default function ServicesPage() {
       bgClassName: "bg-[#171717]",
       noPadding: true,
       component: <ServicesSection onOpenProjectModal={handleOpenProjectModal} />,
+    },
+    {
+      id: "previous-projects",
+      bgClassName: "bg-[#171717]",
+      noPadding: true,
+      component: <PreviousProjectsSection />,
     },
     {
       id: "why-us",

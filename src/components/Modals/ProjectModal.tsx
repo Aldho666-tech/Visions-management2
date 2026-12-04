@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
+import { X, Check, ArrowRight, ChevronDown } from "lucide-react";
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -59,130 +59,139 @@ export default function ProjectModal({ isOpen, onClose, initialService }: Projec
 
   if (!mounted) return null;
 
+  const field =
+    "peer w-full border-0 border-b border-[#171717]/25 bg-transparent px-0 py-1.5 text-[16px] sm:py-2 sm:text-[15px] text-[#171717] placeholder:text-neutral-400 transition-colors focus:border-[#9A7442] focus:outline-none focus:ring-0";
+  const label = "block text-[11px] text-neutral-500 sm:text-xs";
+
   const modalContent = (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-hidden font-heading">
+        <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-6" data-lenis-prevent>
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             onClick={handleResetAndClose}
-            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+            className="fixed inset-0 bg-[#0F0F0E]/85"
           />
 
-          {/* Modal Card */}
+          {/* Panel */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 16 }}
-            transition={{ type: "spring", duration: 0.4 }}
-            className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] flex flex-col bg-[#1D2622] text-[#F8F7F4] border border-[#C79B63]/30 rounded-2xl sm:rounded-3xl shadow-2xl z-10 overflow-hidden"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 28 }}
+            transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
+            className="relative z-10 flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden bg-[#E9E3D8] text-[#171717] sm:h-[min(88dvh,760px)] sm:max-h-none lg:grid lg:grid-cols-[2fr_3fr] lg:grid-rows-[minmax(0,1fr)]"
           >
-            {/* Header / Close Button Bar */}
-            <div className="px-6 sm:px-8 pt-6 pb-2 flex items-center justify-between shrink-0">
-              <div className="flex items-center space-x-2 text-[#C79B63] text-xs font-semibold uppercase tracking-widest font-mono">
-                <Sparkles className="w-4 h-4" />
-                <span>Start Your Campaign</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleResetAndClose}
-                className="p-2 rounded-full text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
-                aria-label="Close modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
+            {/* Photo side (desktop) */}
+            <div className="relative hidden lg:block">
+              <img
+                src="/images/intro-akua.jpg"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <img src="/logo-vm.svg" alt="" className="absolute bottom-8 left-8 h-9 w-auto" />
             </div>
 
-            {/* Scrollable Form Body */}
-            <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-1 flex-1 overflow-y-auto overscroll-contain">
+            {/* Form side */}
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pb-6 pt-4 sm:px-10 sm:pb-9 sm:pt-7">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-3 text-xs text-neutral-600 sm:text-[13px]">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#C79B63]" aria-hidden="true" />
+                  Start Your Campaign
+                </span>
+                <button
+                  type="button"
+                  onClick={handleResetAndClose}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#171717]/15 transition-colors hover:border-[#171717] sm:h-10 sm:w-10"
+                  aria-label="Close modal"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
               {submitted ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="py-12 text-center flex flex-col items-center justify-center space-y-4"
+                  transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
+                  className="flex flex-1 flex-col justify-center py-16"
                 >
-                  <div className="w-16 h-16 rounded-full bg-[#C79B63]/20 flex items-center justify-center text-[#C79B63] mb-2">
-                    <CheckCircle2 className="w-10 h-10" />
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8F7F4]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#9A7442] text-[#9A7442]">
+                    <Check className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-8 text-[2rem] leading-[1.1] tracking-[-0.02em] sm:text-[2.4rem]">
                     Project Inquiry Received!
                   </h3>
-                  <p className="text-neutral-400 max-w-md text-sm sm:text-base leading-relaxed">
-                    Thank you, <span className="text-[#C79B63] font-medium">{formData.name}</span>. Our strategist team at Visions Management will review your project requirements for <span className="text-white font-medium">{formData.company || "your brand"}</span> and contact you within 24 hours.
+                  <p className="mt-4 max-w-md text-[15px] leading-relaxed text-neutral-600">
+                    Thank you, <span className="text-[#9A7442]">{formData.name}</span>. Our strategist team at Visions Management will review your project requirements for <span className="text-[#171717]">{formData.company || "your brand"}</span> and contact you within 24 hours.
                   </p>
                   <button
                     type="button"
                     onClick={handleResetAndClose}
-                    className="mt-6 px-8 py-3 bg-[#C79B63] text-[#171717] font-semibold text-sm rounded-full hover:bg-[#d8ab73] transition-all transform hover:scale-105 cursor-pointer"
+                    className="mt-10 inline-flex w-fit items-center gap-2 bg-[#171717] px-8 py-3.5 text-sm text-white transition-colors hover:bg-[#C79B63] hover:text-[#171717]"
                   >
                     Done
                   </button>
                 </motion.div>
               ) : (
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-light uppercase text-[#F8F7F4] tracking-tight mb-1.5">
+                <>
+                  <h2 className="mt-4 text-[1.5rem] leading-[1.1] tracking-[-0.02em] sm:mt-6 sm:text-[2.2rem]">
                     Let&apos;s Build Something Remarkable
                   </h2>
-                  <p className="text-neutral-400 text-xs sm:text-sm mb-5 leading-relaxed font-light">
+                  <p className="mt-2 max-w-md text-[13px] leading-relaxed text-neutral-600 sm:mt-2.5 sm:text-[15px]">
                     Tell us about your brand vision, target creators, and project scope.
                   </p>
 
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5 font-medium font-mono">
-                          Your Name *
-                        </label>
+                  <form onSubmit={handleSubmit} className="mt-5 space-y-4 sm:mt-7 sm:space-y-5">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8">
+                      <label className="block">
+                        <span className={label}>Your Name *</span>
                         <input
                           type="text"
                           required
                           placeholder="e.g. Alex Morgan"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full bg-[#171717]/80 border border-[#D8D8D8]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#F8F7F4] placeholder-neutral-500 focus:outline-none focus:border-[#C79B63] transition-colors"
+                          className={field}
                         />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5 font-medium font-mono">
-                          Email Address *
-                        </label>
+                      </label>
+                      <label className="block">
+                        <span className={label}>Email Address *</span>
                         <input
                           type="email"
                           required
                           placeholder="alex@company.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full bg-[#171717]/80 border border-[#D8D8D8]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#F8F7F4] placeholder-neutral-500 focus:outline-none focus:border-[#C79B63] transition-colors"
+                          className={field}
                         />
-                      </div>
+                      </label>
                     </div>
 
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5 font-medium font-mono">
-                        Company / Brand Name
-                      </label>
+                    <label className="block">
+                      <span className={label}>Company / Brand Name</span>
                       <input
                         type="text"
                         placeholder="e.g. Balisabi"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full bg-[#171717]/80 border border-[#D8D8D8]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#F8F7F4] placeholder-neutral-500 focus:outline-none focus:border-[#C79B63] transition-colors"
+                        className={field}
                       />
-                    </div>
+                    </label>
 
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5 font-medium font-mono">
-                        How Can We Support You?
-                      </label>
-                      <select
-                        value={formData.service}
-                        onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full bg-[#171717]/80 border border-[#D8D8D8]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#F8F7F4] focus:outline-none focus:border-[#C79B63] transition-colors"
-                      >
-                        <option value="Partnership Strategy">Partnership Strategy</option>
+                    <label className="block">
+                      <span className={label}>How Can We Support You?</span>
+                      <span className="relative block">
+                        <select
+                          value={formData.service}
+                          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                          className={`${field} cursor-pointer appearance-none pr-8`}
+                        >
+                          <option value="Partnership Strategy">Partnership Strategy</option>
                         <option value="Partnership Development">Partnership Development</option>
                         <option value="Activation & Management">Activation & Management</option>
                         <option value="Digital Presence">Digital Presence</option>
@@ -200,33 +209,33 @@ export default function ProjectModal({ isOpen, onClose, initialService }: Projec
                         <option value="Partnership Activation">Partnership Activation</option>
                         <option value="Partnership Management">Partnership Management</option>
                         <option value="Partnership Performance Review">Partnership Performance Review</option>
-                      </select>
-                    </div>
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+                      </span>
+                    </label>
 
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5 font-medium font-mono">
-                        Project Details / Brief
-                      </label>
+                    <label className="block">
+                      <span className={label}>Project Details / Brief</span>
                       <textarea
                         rows={3}
                         placeholder="Tell us about campaign goals, key deliverables, target launch date..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-[#171717]/80 border border-[#D8D8D8]/20 rounded-xl px-3.5 py-2.5 text-sm text-[#F8F7F4] placeholder-neutral-500 focus:outline-none focus:border-[#C79B63] transition-colors resize-none"
+                        className={`${field} resize-none`}
                       ></textarea>
-                    </div>
+                    </label>
 
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        className="w-full bg-[#C79B63] hover:bg-[#d8ab73] text-[#171717] font-bold text-xs font-mono tracking-wider uppercase py-3.5 rounded-xl transition-all flex items-center justify-center space-x-2 group cursor-pointer shadow-lg hover:shadow-[0_10px_20px_rgba(199,155,99,0.3)]"
-                      >
-                        <span>Submit Project Brief</span>
-                        <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                      </button>
+                    <div className="sticky bottom-0 -mx-5 -mb-6 bg-[#E9E3D8] px-5 pb-5 pt-3 sm:-mx-10 sm:-mb-9 sm:px-10 sm:pb-8">
+                    <button
+                      type="submit"
+                      className="group flex w-full items-center justify-between bg-[#171717] px-5 py-3.5 text-sm sm:px-6 sm:py-4 text-white transition-colors hover:bg-[#C79B63] hover:text-[#171717]"
+                    >
+                      <span>Submit Project Brief</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </button>
                     </div>
                   </form>
-                </div>
+                </>
               )}
             </div>
           </motion.div>
