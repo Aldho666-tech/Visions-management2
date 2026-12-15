@@ -26,7 +26,7 @@ export default function PartnersPage() {
       component: (
         <PageHeroBanner
           category=""
-          title="Our"
+          title="Clients &"
           highlightTitle="Partners"
           subtitle={
             <>

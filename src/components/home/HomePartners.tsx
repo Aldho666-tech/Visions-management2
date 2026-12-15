@@ -25,7 +25,7 @@ export default function HomePartners() {
           <LineReveal
             as="p"
             className="text-[15px] leading-relaxed text-neutral-500"
-            text="Balisabi, The Bowl, Loomie, Mangata, Forketta, Akua Mediterranean, Gili Gili Fast Boat, Jade Villa One and more."
+            text="Balisabi, The Bowl, Loomie, Mangata, Forketta, Akua Mediterranean, Gili Gili Fast Boat and more."
           />
         </div>
       </div>

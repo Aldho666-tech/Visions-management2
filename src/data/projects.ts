@@ -96,8 +96,7 @@ export const clientProjects: ClientProject[] = [
     // kept to a few photos on purpose (client request)
     media: [
       { type: "image", src: "/projects/akua/akua-1.jpg" },
-      { type: "image", src: "/projects/akua/akua-3.jpg" },
-      { type: "image", src: "/projects/akua/akua-4.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/akua/akua-2.jpg" },
     ],
   },
   {

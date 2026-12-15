@@ -16,7 +16,10 @@ const media = [
   },
   { bg: "/images/svc-bg-2.jpg", card: "/images/card-akua-2.jpg" },
   { bg: "/images/svc-bg-3.jpg", card: "/images/intro-forketta.jpg" },
-  { bg: "/images/hero-poster.jpg", card: "/images/card-akua-3.jpg" },
+  {
+    bg: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=60&w=1600",
+    card: "/images/card-forketta-1.jpg",
+  },
   {
     bg: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=60&w=1600",
     card: "/images/card-forketta-1.jpg",

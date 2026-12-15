@@ -8,7 +8,7 @@ import HomeIntro from "@/components/home/HomeIntro";
 import HomeWhy from "@/components/home/HomeWhy";
 import HomeServices from "@/components/home/HomeServices";
 import HomePartners from "@/components/home/HomePartners";
-import HomeProcess from "@/components/home/HomeProcess";
+// import HomeProcess from "@/components/home/HomeProcess";
 import HomePhilosophy from "@/components/home/HomePhilosophy";
 import HomeContact from "@/components/home/HomeContact";
 import Footer from "@/components/Footer";
@@ -42,7 +42,8 @@ export default function Home() {
       <HomeWhy />
       <HomeServices onOpenProjectModal={openProject} />
       <HomePartners />
-      <HomeProcess />
+      {/* "How the partnership works" hidden for now (client request) */}
+      {/* <HomeProcess /> */}
       <HomePhilosophy />
       <HomeContact onOpenProjectModal={() => openProject()} />
       <Footer onOpenProjectModal={openProject} onOpenTalentModal={() => setTalentModalOpen(true)} />

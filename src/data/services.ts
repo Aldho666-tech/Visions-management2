@@ -245,6 +245,6 @@ export const serviceImages = [
   "/images/intro-akua.jpg",
   "/images/card-akua-2.jpg",
   "/images/intro-forketta.jpg",
-  "/images/card-akua-3.jpg",
+  "/images/card-forketta-1.jpg",
   "/images/card-forketta-1.jpg",
 ];

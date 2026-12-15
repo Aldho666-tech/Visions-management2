@@ -39,7 +39,7 @@ export default function HomeProcess() {
           <div className="lg:sticky lg:top-28">
             <SectionLabel tone="dark">How it works</SectionLabel>
             <ParallaxImage
-              src="/images/card-akua-3.jpg"
+              src="/images/card-forketta-1.jpg"
               className="mt-10 hidden aspect-[3/4] w-full max-w-[240px] lg:block"
               amount={8}
             />

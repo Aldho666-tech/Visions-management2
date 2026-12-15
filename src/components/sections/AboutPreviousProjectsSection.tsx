@@ -70,19 +70,6 @@ export default function AboutPreviousProjectsSection() {
       tag: "Content Production",
     },
     {
-      id: "akua-photo-4",
-      category: "content-production",
-      brand: "Akua Mediterranean",
-      brandCategory: "Jimbaran · Beachfront Dining & Lounge",
-      brandLogo: "/partners/akua-logo.png",
-      type: "image",
-      src: "/projects/akua/akua-4.jpg",
-      title: "Beachside Dining Panorama",
-      subtitle: "Panoramic oceanfront tables set against the scenic Jimbaran coastal horizon.",
-      aspectRatio: "landscape",
-      tag: "Venue Photography",
-    },
-    {
       id: "bowl-reel-2",
       category: "social-media",
       brand: "The Bowl Bali",
@@ -217,19 +204,6 @@ export default function AboutPreviousProjectsSection() {
       aspectRatio: "portrait",
       tag: "Food Photography",
     },
-    {
-      id: "akua-photo-3",
-      category: "content-production",
-      brand: "Akua Mediterranean",
-      brandCategory: "Jimbaran · Beachfront Dining & Lounge",
-      brandLogo: "/partners/akua-logo.png",
-      type: "image",
-      src: "/projects/akua/akua-3.jpg",
-      title: "Fresh Seafood Selection",
-      subtitle: "Gourmet coastal seafood plating capturing island elegance and fresh flavors.",
-      aspectRatio: "portrait",
-      tag: "Culinary Showcase",
-    },
   ];
 
   const filteredItems = useMemo(() => {
@@ -286,7 +260,7 @@ export default function AboutPreviousProjectsSection() {
             <LineReveal
               as="h2"
               className="text-[2.4rem] leading-[1.05] tracking-[-0.02em] sm:text-6xl"
-              segments={[{ t: "Previous " }, { t: "projects", gold: true }]}
+              segments={[{ t: "Selected " }, { t: "projects", gold: true }]}
             />
           </div>
           <div className="lg:col-span-4 lg:pt-3">

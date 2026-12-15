@@ -49,13 +49,13 @@ export default function PreviousProjectsSection() {
         {/* Header */}
         <div className="grid gap-10 border-b border-white/15 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <SectionLabel>Previous projects</SectionLabel>
+            <SectionLabel>Selected projects</SectionLabel>
           </div>
           <div className="lg:col-span-9">
             <LineReveal
               as="h2"
               className="text-[2.4rem] leading-[1.05] tracking-[-0.02em] sm:text-6xl"
-              segments={[{ t: "Previous " }, { t: "Projects", gold: true }]}
+              segments={[{ t: "Selected " }, { t: "Projects", gold: true }]}
             />
           </div>
         </div>
