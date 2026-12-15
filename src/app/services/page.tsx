@@ -16,7 +16,7 @@ import CustomCursor from "@/components/ui/CustomCursor";
 
 export default function ServicesPage() {
   const [projectModalOpen, setProjectModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<string>("Partnership Strategy");
+  const [selectedService, setSelectedService] = useState<string>("Branding");
   const [talentModalOpen, setTalentModalOpen] = useState(false);
 
   const handleOpenProjectModal = (serviceName?: string) => {

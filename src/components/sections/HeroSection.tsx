@@ -54,14 +54,12 @@ export default function HeroSection({ onExploreWork }: HeroSectionProps) {
           {/* Main Headline with SplitText Character/Word Reveal */}
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight leading-[1.15] font-heading text-white drop-shadow-2xl uppercase max-w-5xl py-2">
             <div className="block">
-              <GsapSplitText text="The Right" type="chars" delay={0.2} stagger={0.03} />
-              {" "}
-              <span className="font-serif italic font-normal text-[#C79B63]">
-                <GsapSplitText text="Partners" type="chars" delay={0.4} stagger={0.03} />
-              </span>
+              <GsapSplitText text="Your Business" type="chars" delay={0.2} stagger={0.03} />
             </div>
             <div className="block mt-1">
-              <GsapSplitText text="Change Everything" type="chars" delay={0.6} stagger={0.025} />
+              <span className="font-serif italic font-normal text-[#C79B63]">
+                <GsapSplitText text="Buddies" type="chars" delay={0.5} stagger={0.035} />
+              </span>
             </div>
           </h1>
 
@@ -88,14 +86,14 @@ export default function HeroSection({ onExploreWork }: HeroSectionProps) {
             transition={{
               repeat: Infinity,
               ease: "linear",
-              duration: 28,
+              duration: 70,
             }}
             className="flex items-center whitespace-nowrap space-x-4 sm:space-x-8 w-max py-0.5"
           >
             {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, index) => (
               <span
                 key={index}
-                className={`font-heading font-light text-2xl xs:text-3xl sm:text-5xl lg:text-6xl leading-none uppercase tracking-tight ${
+                className={`font-heading font-light text-lg xs:text-xl sm:text-3xl lg:text-4xl leading-none uppercase tracking-tight ${
                   item === "•" ? "text-[#C79B63]" : "text-white/90 drop-shadow-[0_2px_15px_rgba(0,0,0,0.9)]"
                 }`}
               >

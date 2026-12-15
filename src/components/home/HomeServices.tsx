@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import PreviousProjectModal, { ServicePortfolioData } from "@/components/Modals/PreviousProjectModal";
 import BorderGlow from "@/components/reactbits/BorderGlow";
-import { serviceCards, type ServiceCardItem } from "@/data/services";
+import { visibleServiceCards, type ServiceCardItem } from "@/data/services";
 import { SectionLabel } from "./ui";
 import { StripeImage } from "./motion";
 
@@ -29,11 +29,13 @@ interface HomeServicesProps {
 
 function ServiceCard({
   card,
+  num,
   total,
   onProjects,
   onStart,
 }: {
   card: ServiceCardItem;
+  num: number;
   total: number;
   onProjects: (projectIdx: number) => void;
   onStart: () => void;
@@ -53,7 +55,7 @@ function ServiceCard({
     >
       <div className="flex flex-col px-7 pb-6 pt-6 text-[#171717] sm:px-9">
         <span className="text-center text-[11px] tabular-nums tracking-[0.14em] text-neutral-500">
-          {card.step} — {String(total).padStart(2, "0")}
+          {total > 1 ? `${String(num).padStart(2, "0")} — ${String(total).padStart(2, "0")}` : card.badge.charAt(0) + card.badge.slice(1).toLowerCase()}
         </span>
 
         <h3 className="mt-4 text-center text-[1.7rem] leading-[1.1] tracking-[-0.02em]">{card.title}</h3>
@@ -139,7 +141,7 @@ function ServiceStack({
             >
               <span {...part(i, 0)}>
                 <span className="block text-center text-[11px] tabular-nums tracking-[0.14em] text-neutral-500">
-                  {card.step} — {String(total).padStart(2, "0")}
+                  {total > 1 ? `${String(cards.indexOf(card) + 1).padStart(2, "0")} — ${String(total).padStart(2, "0")}` : card.badge.charAt(0) + card.badge.slice(1).toLowerCase()}
                 </span>
               </span>
 
@@ -197,7 +199,7 @@ function ServiceStack({
 }
 
 export default function HomeServices({ onOpenProjectModal }: HomeServicesProps) {
-  const cards = serviceCards;
+  const cards = visibleServiceCards;
   const n = cards.length;
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -265,7 +267,7 @@ export default function HomeServices({ onOpenProjectModal }: HomeServicesProps) 
         <div className="sticky top-0 h-screen overflow-hidden">
           {/* backgrounds: each new photo opens over the previous one in strips */}
           {cards.map((c, i) => (
-            <StripeImage key={c.id} src={media[i % media.length].bg} shown={i === 0 || i <= active} z={i} />
+            <StripeImage key={c.id} src={media[c.id % media.length].bg} shown={i === 0 || i <= active} z={i} />
           ))}
           <div className="absolute inset-0 z-[6] bg-gradient-to-b from-black/60 via-black/50 to-black/65" />
 
@@ -295,9 +297,11 @@ export default function HomeServices({ onOpenProjectModal }: HomeServicesProps) 
           </div>
 
           {/* right hint */}
-          <div className="absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 text-sm text-white/80 lg:block xl:right-12">
-            ( Keep scrolling )
-          </div>
+          {n > 1 && (
+            <div className="absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 text-sm text-white/80 lg:block xl:right-12">
+              ( Keep scrolling )
+            </div>
+          )}
 
           {/* cards */}
           <div className="relative z-10 flex h-full items-center justify-center px-6 pt-16">
@@ -320,10 +324,11 @@ export default function HomeServices({ onOpenProjectModal }: HomeServicesProps) 
           Strategic partnership <span className="text-[#C79B63]">services</span>
         </h2>
         <div className="mt-10 space-y-6">
-          {cards.map((c) => (
+          {cards.map((c, i) => (
             <ServiceCard
               key={c.id}
               card={c}
+              num={i + 1}
               total={n}
               onProjects={(idx) => openDocs(c, idx)}
               onStart={() => onOpenProjectModal?.(c.title)}

@@ -18,7 +18,7 @@ export default function ProjectModal({ isOpen, onClose, initialService }: Projec
     name: "",
     email: "",
     company: "",
-    service: initialService || "Partnership Strategy",
+    service: initialService || "Branding",
     message: "",
   });
 
@@ -191,24 +191,10 @@ export default function ProjectModal({ isOpen, onClose, initialService }: Projec
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                           className={`${field} cursor-pointer appearance-none pr-8`}
                         >
-                          <option value="Partnership Strategy">Partnership Strategy</option>
-                        <option value="Partnership Development">Partnership Development</option>
-                        <option value="Activation & Management">Activation & Management</option>
-                        <option value="Digital Presence">Digital Presence</option>
-                        <option value="Multi-Channel Network">Multi-Channel Network</option>
-                        <option value="Opportunity Mapping">Opportunity Mapping</option>
-                        <option value="Collaboration Planning">Collaboration Planning</option>
-                        <option value="Partnership Roadmap">Partnership Roadmap</option>
-                        <option value="Partner Sourcing & Vetting">Partner Sourcing & Vetting</option>
-                        <option value="Business Matchmaking">Business Matchmaking</option>
-                        <option value="Terms Negotiation">Terms Negotiation</option>
-                        <option value="Social Media Architecture">Social Media Architecture</option>
-                        <option value="Digital Brand Positioning">Digital Brand Positioning</option>
-                        <option value="Content & Campaign Distribution">Content & Campaign Distribution</option>
-                        <option value="Community Partnerships">Community Partnerships</option>
-                        <option value="Partnership Activation">Partnership Activation</option>
-                        <option value="Partnership Management">Partnership Management</option>
-                        <option value="Partnership Performance Review">Partnership Performance Review</option>
+                          <option value="Branding">Branding</option>
+                          <option value="Partnership Management">Partnership Management</option>
+                          <option value="Digital Presence">Digital Presence</option>
+                          <option value="Content Production">Content Production</option>
                         </select>
                         <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
                       </span>

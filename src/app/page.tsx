@@ -20,7 +20,7 @@ const TalentModal = dynamic(() => import("@/components/Modals/TalentModal"), { s
 
 export default function Home() {
   const [projectModalOpen, setProjectModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<string>("Partnership Strategy");
+  const [selectedService, setSelectedService] = useState<string>("Branding");
   const [talentModalOpen, setTalentModalOpen] = useState(false);
 
   const openProject = (serviceName?: string) => {
