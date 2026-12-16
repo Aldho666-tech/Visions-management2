@@ -17,6 +17,7 @@ function WorkStrip({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -24,6 +25,8 @@ function WorkStrip({ children }: { children: React.ReactNode }) {
     const update = () => {
       setCanLeft(el.scrollLeft > 4);
       setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+      const max = el.scrollWidth - el.clientWidth;
+      setProgress(max > 0 ? el.scrollLeft / max : 1);
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -77,6 +80,20 @@ function WorkStrip({ children }: { children: React.ReactNode }) {
           <ChevronRight className="h-5 w-5" />
         </button>
       )}
+      {/* phone: swipe hint + progress */}
+      {(canLeft || canRight) && (
+        <div className="mt-4 flex items-center gap-3 sm:hidden" aria-hidden>
+          <div className="relative h-px flex-1 bg-white/15">
+            <span
+              className="absolute inset-y-0 left-0 bg-[#C79B63] transition-[width] duration-150"
+              style={{ width: `${Math.max(12, progress * 100)}%` }}
+            />
+          </div>
+          <span className="inline-flex items-center gap-1 text-[12px] text-neutral-500">
+            Swipe <ChevronRight className="h-3.5 w-3.5" />
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -84,6 +101,7 @@ function WorkStrip({ children }: { children: React.ReactNode }) {
 export default function PreviousProjectsSection() {
   const [filter, setFilter] = useState<string>("All");
   const [open, setOpen] = useState<Open>(null);
+  const touchX = useRef<number | null>(null);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -157,7 +175,7 @@ export default function PreviousProjectsSection() {
         <ol className="mt-6">
           {shown.map((client, ci) => (
             <li key={client.name}>
-              <RowReveal className="grid gap-8 py-10 lg:grid-cols-12 lg:gap-10" lineClassName="bg-white/15">
+              <RowReveal className="grid gap-6 py-8 sm:gap-8 sm:py-10 lg:grid-cols-12 lg:gap-10" lineClassName="bg-white/15">
                 {/* client info */}
                 <div data-part className="min-w-0 lg:col-span-4">
                   <span className="text-xs tabular-nums text-[#C79B63]">{String(ci + 1).padStart(2, "0")}</span>
@@ -195,7 +213,7 @@ export default function PreviousProjectsSection() {
                             <div
                               key={`${m.label}-${i}`}
                               className={`relative flex shrink-0 flex-col justify-between overflow-hidden border border-white/10 bg-gradient-to-br from-[#24211D] to-[#1A1917] p-3 sm:p-4 ${
-                                landscape ? "snap-start aspect-[16/10] w-[80vw] sm:h-72 sm:w-auto" : "snap-start aspect-[4/5] w-[58vw] sm:h-72 sm:w-auto"
+                                landscape ? "snap-start aspect-[16/10] w-[76vw] sm:h-72 sm:w-auto" : "snap-start aspect-[4/5] w-[50vw] sm:h-72 sm:w-auto"
                               }`}
                               aria-label={`${client.name}: ${m.label} (coming soon)`}
                             >
@@ -221,7 +239,7 @@ export default function PreviousProjectsSection() {
                             type="button"
                             onClick={() => setOpen({ client, index: realIndex(client, i) })}
                             className={`group relative shrink-0 overflow-hidden bg-black ${
-                              landscape ? "snap-start aspect-[16/10] w-[80vw] sm:h-72 sm:w-auto" : "snap-start aspect-[4/5] w-[58vw] sm:h-72 sm:w-auto"
+                              landscape ? "snap-start aspect-[16/10] w-[76vw] sm:h-72 sm:w-auto" : "snap-start aspect-[4/5] w-[50vw] sm:h-72 sm:w-auto"
                             }`}
                             aria-label={`Open ${client.name} work ${i + 1}`}
                           >
@@ -287,7 +305,22 @@ export default function PreviousProjectsSection() {
             </div>
           </div>
 
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-8 sm:px-20" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 sm:px-20 sm:pb-8"
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => {
+              touchX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              const start = touchX.current;
+              touchX.current = null;
+              const n = realMedia(open.client).length;
+              if (start === null || n < 2) return;
+              const dx = e.changedTouches[0].clientX - start;
+              if (Math.abs(dx) < 50) return;
+              setOpen({ ...open, index: (open.index + (dx < 0 ? 1 : -1) + n) % n });
+            }}
+          >
             {realMedia(open.client).length > 1 && (
               <button
                 type="button"
@@ -316,6 +349,33 @@ export default function PreviousProjectsSection() {
               </button>
             )}
           </div>
+
+          {/* phone: prev / count / next */}
+          {realMedia(open.client).length > 1 && (
+            <div className="flex items-center justify-between px-5 pb-6 sm:hidden" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpen({ ...open, index: (open.index - 1 + realMedia(open.client).length) % realMedia(open.client).length })
+                }
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"
+                aria-label="Previous"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <span className="text-xs tabular-nums text-neutral-400">
+                {String(open.index + 1).padStart(2, "0")} / {String(realMedia(open.client).length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpen({ ...open, index: (open.index + 1) % realMedia(open.client).length })}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"
+                aria-label="Next"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </section>

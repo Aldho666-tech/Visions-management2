@@ -763,6 +763,46 @@ export default function AboutPreviousProjectsSection() {
   }, [filteredItems]);
 
   const selectedItem = selectedIdx !== null ? filteredItems[selectedIdx] : null;
+  const columns2 = useMemo(() => {
+    const cols: MediaItem[][] = [[], []];
+    filteredItems.forEach((item, i) => {
+      cols[i % 2].push(item);
+    });
+    return cols;
+  }, [filteredItems]);
+
+  const renderItem = (item: MediaItem) => {
+    const globalIndex = filteredItems.findIndex((fi) => fi.id === item.id);
+    const isLandscape = item.aspectRatio === "landscape";
+    return (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => setSelectedIdx(globalIndex)}
+        className="group block w-full text-left"
+      >
+        <div className={`relative w-full overflow-hidden bg-black ${isLandscape ? "aspect-[16/10]" : "aspect-[4/5]"}`}>
+          <img
+            src={item.type === "video" ? item.poster : item.src}
+            alt={item.brand}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]"
+          />
+          {item.type === "video" && (
+            <span className="absolute bottom-2.5 left-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/70 text-white backdrop-blur-[2px] transition-colors group-hover:border-[#C79B63] group-hover:bg-[#C79B63] group-hover:text-[#171717] sm:bottom-4 sm:left-4 sm:h-10 sm:w-10">
+              <Play className="h-3 w-3 translate-x-px fill-current sm:h-3.5 sm:w-3.5" />
+            </span>
+          )}
+        </div>
+
+        <h3 className="mt-2.5 text-sm leading-snug text-neutral-100 transition-colors group-hover:text-[#C79B63] sm:mt-4 sm:text-lg">
+          {item.brand}
+        </h3>
+      </button>
+    );
+  };
+
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -851,41 +891,18 @@ export default function AboutPreviousProjectsSection() {
           })}
         </div>
 
-        {/* Masonry gallery */}
-        <div className="mt-12 grid grid-cols-1 items-start gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {/* Masonry gallery: 2 columns on phones and tablets, 3 on desktop */}
+        <div className="mt-10 grid grid-cols-2 items-start gap-x-3 sm:mt-12 sm:gap-x-6 lg:hidden">
+          {columns2.map((col, colIdx) => (
+            <div key={colIdx} className={`flex flex-col gap-7 sm:gap-12 ${colIdx === 1 ? "pt-10 sm:pt-16" : ""}`}>
+              {col.map(renderItem)}
+            </div>
+          ))}
+        </div>
+        <div className="mt-12 hidden grid-cols-3 items-start gap-x-6 lg:grid">
           {columns3.map((col, colIdx) => (
-            <div key={colIdx} className={`flex flex-col gap-12 ${colIdx === 1 ? "lg:pt-20" : ""}`}>
-              {col.map((item) => {
-                const globalIndex = filteredItems.findIndex((fi) => fi.id === item.id);
-                const isLandscape = item.aspectRatio === "landscape";
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSelectedIdx(globalIndex)}
-                    className="group block w-full text-left"
-                  >
-                    <div className={`relative w-full overflow-hidden bg-black ${isLandscape ? "aspect-[16/10]" : "aspect-[4/5]"}`}>
-                      <img
-                        src={item.type === "video" ? item.poster : item.src}
-                        alt={item.brand}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]"
-                      />
-                      {item.type === "video" && (
-                        <span className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 text-white backdrop-blur-[2px] transition-colors group-hover:border-[#C79B63] group-hover:bg-[#C79B63] group-hover:text-[#171717]">
-                          <Play className="h-3.5 w-3.5 translate-x-px fill-current" />
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-4 text-lg leading-snug text-neutral-100 transition-colors group-hover:text-[#C79B63]">
-                      {item.brand}
-                    </h3>
-                  </button>
-                );
-              })}
+            <div key={colIdx} className={`flex flex-col gap-12 ${colIdx === 1 ? "pt-20" : ""}`}>
+              {col.map(renderItem)}
             </div>
           ))}
         </div>
@@ -950,7 +967,28 @@ export default function AboutPreviousProjectsSection() {
             </button>
           </div>
 
-          <div className="py-6" />
+          <div className="flex items-center justify-between px-5 py-5 sm:hidden" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"
+              aria-label="Previous"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <span className="text-xs tabular-nums text-neutral-400">
+              {String((selectedIdx ?? 0) + 1).padStart(2, "0")} / {String(filteredItems.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"
+              aria-label="Next"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+          <div className="hidden py-6 sm:block" />
         </div>
       )}
     </section>

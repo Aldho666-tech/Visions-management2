@@ -13,7 +13,7 @@ const nav = [
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Partners", href: "/partners" },
-  { name: "News", href: "/news" },
+  { name: "News & Events", href: "/news" },
   { name: "Contact", href: "/contact" },
 ];
 

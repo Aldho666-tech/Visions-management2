@@ -15,7 +15,7 @@ const navLinks = [
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Partners", href: "/partners" },
-  { name: "News", href: "/news" },
+  { name: "News & Events", href: "/news" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -56,7 +56,7 @@ export default function Navbar({ onOpenProjectModal }: NavbarProps) {
 
         <nav className="hidden items-center gap-8 text-sm lg:flex">
           {navLinks.map((link) => {
-            const active = pathname === link.href;
+            const active = (pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/")));
             return (
               <Link
                 key={link.name}
@@ -101,7 +101,7 @@ export default function Navbar({ onOpenProjectModal }: NavbarProps) {
               href={link.href}
               onClick={() => setOpen(false)}
               className={`border-b border-white/10 py-4 text-2xl ${
-                pathname === link.href ? "text-[#C79B63]" : "text-white"
+                (pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"))) ? "text-[#C79B63]" : "text-white"
               }`}
             >
               {link.name}
