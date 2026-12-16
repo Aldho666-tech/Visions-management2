@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
+import { SITE_URL, SITE_NAME, OG_IMAGE } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -19,9 +20,27 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "VISIONS MANAGEMENT | Strategic Partnership Agency",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Visions Management | Strategic Partnership Agency in Bali",
+    template: "%s | Visions Management",
+  },
   description:
-    "We help businesses identify, build, and manage strategic partnerships that unlock new opportunities and create lasting business value.",
+    "Visions Management is a strategic partnership agency in Bali. We help businesses with branding, partnership management, digital presence and content production.",
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    url: "/",
+    title: "Visions Management | Strategic Partnership Agency in Bali",
+    description:
+      "Your business buddies in Bali: branding, partnership management, digital presence and content production.",
+    images: [{ url: OG_IMAGE }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
