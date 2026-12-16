@@ -242,8 +242,8 @@ export const visibleServiceCards: ServiceCardItem[] = serviceCards.filter((c) =>
 
 /** Client photo shown with each service (same order as serviceCards). */
 export const serviceImages = [
-  "/images/card-the-bowl-packaging.jpg",
-  "/images/card-akua-2.jpg",
+  "/images/card-branding-the-bowl.jpg",
+  "/images/card-partnership-membumi.jpg",
   "/images/intro-forketta.jpg",
   "/images/card-forketta-1.jpg",
   "/images/card-forketta-1.jpg",

@@ -24,7 +24,6 @@ export default function ServicesSection({ onOpenProjectModal }: ServicesSectionP
   // 5 cards: 3 on top + 2 wide; multiples of 3: rows of 3; otherwise rows of 2
   const span = (idx: number) =>
     cards.length === 5 ? (idx < 3 ? "lg:col-span-2" : "lg:col-span-3") : cards.length % 3 === 0 ? "lg:col-span-2" : "lg:col-span-3";
-  const wide = (idx: number) => span(idx) === "lg:col-span-3";
 
   const handleOpenDocumentation = (card: ServiceCardItem, projectIdx: number = 0) => {
     setSelectedPortfolio({
@@ -63,7 +62,7 @@ export default function ServicesSection({ onOpenProjectModal }: ServicesSectionP
         </div>
 
         {/* Cards grid */}
-        <div className={solo ? "mt-14" : "mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6"}>
+        <div className={solo ? "mt-10" : "mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6"}>
           {cards.map((card, idx) => (
             <Reveal
               key={card.id}
@@ -85,23 +84,23 @@ export default function ServicesSection({ onOpenProjectModal }: ServicesSectionP
                   className={
                     solo
                       ? "grid gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-10"
-                      : "flex h-full flex-col p-6 sm:p-7"
+                      : "flex h-full flex-col gap-5 p-5 sm:p-6 xl:grid xl:grid-cols-[2fr_3fr] xl:gap-7"
                   }
                 >
-                  <div className="overflow-hidden">
+                  <div className={solo ? "overflow-hidden" : "overflow-hidden xl:h-full"}>
                     <img
                       src={serviceImages[card.id % serviceImages.length]}
                       alt=""
                       loading="lazy"
                       decoding="async"
                       className={`w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:scale-[1.04] ${
-                        solo ? "aspect-[4/3] lg:aspect-auto lg:h-full" : wide(idx) ? "aspect-[16/9]" : "aspect-[4/3]"
+                        solo ? "aspect-[4/3] lg:aspect-auto lg:h-full" : "aspect-[2/1] xl:aspect-auto xl:h-full"
                       }`}
                     />
                   </div>
 
                   <div className="flex flex-1 flex-col">
-                  <div className={`${solo ? "" : "mt-6 "}flex items-baseline justify-between gap-4 text-xs text-neutral-500`}>
+                  <div className={`flex items-baseline justify-between gap-4 text-xs text-neutral-500`}>
                     <span>{card.badge.charAt(0) + card.badge.slice(1).toLowerCase()}</span>
                     {!solo && (
                       <span className="tabular-nums">
@@ -110,10 +109,10 @@ export default function ServicesSection({ onOpenProjectModal }: ServicesSectionP
                     )}
                   </div>
 
-                  <h3 className="mt-3 text-2xl leading-tight tracking-[-0.01em] sm:text-[1.7rem]">{card.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-neutral-400">{card.desc}</p>
+                  <h3 className="mt-2 text-xl leading-tight tracking-[-0.01em] sm:text-2xl">{card.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">{card.desc}</p>
 
-                  <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm text-neutral-300">
+                  <ul className="mt-4 space-y-1 border-t border-white/10 pt-4 text-[13px] text-neutral-300">
                     {card.subItems.map((item) => (
                       <li key={item} className="flex gap-3">
                         <span className="mt-[0.55em] h-px w-3 shrink-0 bg-[#C79B63]" />
@@ -122,7 +121,7 @@ export default function ServicesSection({ onOpenProjectModal }: ServicesSectionP
                     ))}
                   </ul>
 
-                  <p className="mb-7 mt-6 text-sm text-neutral-500">
+                  <p className="mb-4 mt-4 text-[13px] text-neutral-500">
                     Selected work:{" "}
                     {card.previousProjects.map((p, pIdx) => (
                       <React.Fragment key={p.name}>
@@ -138,7 +137,7 @@ export default function ServicesSection({ onOpenProjectModal }: ServicesSectionP
                     ))}
                   </p>
 
-                  <div className="mt-auto grid grid-cols-2 border-t border-white/10 pt-4 text-sm">
+                  <div className="mt-auto grid grid-cols-2 border-t border-white/10 pt-3 text-[13px]">
                     <button
                       type="button"
                       onClick={() => handleOpenDocumentation(card, 0)}

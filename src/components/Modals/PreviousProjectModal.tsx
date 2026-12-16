@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Check, ArrowRight } from "lucide-react";
+import { X, ArrowUpRight } from "lucide-react";
+import { clientProjects } from "@/data/projects";
 
 export interface PreviousProjectItem {
   name: string;
@@ -31,6 +32,16 @@ interface PreviousProjectModalProps {
   onStartProject?: (serviceTitle: string) => void;
 }
 
+/** Photos for a client, taken from the Selected Projects data. */
+function photosFor(name: string): string[] {
+  const client = clientProjects.find((c) => c.name.toLowerCase() === name.toLowerCase());
+  if (!client) return [];
+  return client.media
+    .map((m) => (m.type === "image" ? m.src : m.type === "video" ? m.poster : ""))
+    .filter(Boolean)
+    .slice(0, 4);
+}
+
 export default function PreviousProjectModal({
   isOpen,
   onClose,
@@ -40,6 +51,7 @@ export default function PreviousProjectModal({
 }: PreviousProjectModalProps) {
   const [mounted, setMounted] = useState<boolean>(false);
   const [activeIdx, setActiveIdx] = useState<number>(initialProjectIdx);
+  const [photoIdx, setPhotoIdx] = useState<number>(0);
 
   useEffect(() => {
     setMounted(true);
@@ -53,162 +65,191 @@ export default function PreviousProjectModal({
     }
   }, [initialProjectIdx, data]);
 
-  // Lock body scroll when modal is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    setPhotoIdx(0);
+  }, [activeIdx, data]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!mounted || !data || !data.projects || data.projects.length === 0) return null;
 
-  const currentProject = data.projects[activeIdx] || data.projects[0];
+  const project = data.projects[activeIdx] || data.projects[0];
+  const photos = photosFor(project.name);
+  const photo = photos[photoIdx] ?? photos[0];
 
   const modalContent = (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-hidden font-heading">
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0d0d0d]/80 backdrop-blur-md"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
 
-          {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 12 }}
-            transition={{ type: "spring", duration: 0.35, bounce: 0.05 }}
-            className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-[#161616] text-[#F8F7F4] border border-white/10 rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.7)] z-10 overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${data.serviceTitle}: previous projects`}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+            className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden bg-[#171717] text-[#F3EFE7] md:grid md:grid-cols-[5fr_6fr]"
           >
-            {/* Header */}
-            <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-white/10 shrink-0 bg-[#161616] relative">
-              <button
-                type="button"
-                onClick={onClose}
-                className="absolute top-5 right-5 sm:right-7 p-2 rounded-full text-neutral-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
+            {/* Photo */}
+            <div className="relative h-[28vh] shrink-0 overflow-hidden bg-[#0f0f0f] md:aspect-auto md:h-full md:min-h-[560px]">
+              {photo ? (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={photo}
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
+                    className="absolute inset-0"
+                  >
+                    <Image src={photo} alt={project.name} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+                  </motion.div>
+                </AnimatePresence>
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center p-16">
+                  <div className="relative h-24 w-40">
+                    <Image src={project.logo} alt={project.name} fill className="object-contain brightness-0 invert opacity-80" />
+                  </div>
+                </div>
+              )}
 
-              <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#C79B63] mb-1 font-medium">
-                SERVICE PORTFOLIO &middot; {data.serviceStep}
+              {photos.length > 1 && (
+                <div className="absolute inset-x-0 bottom-0 flex gap-1.5 bg-gradient-to-t from-black/60 to-transparent p-4 pt-10">
+                  {photos.map((p, i) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setPhotoIdx(i)}
+                      aria-label={`Show photo ${i + 1}`}
+                      className="group h-6 flex-1 cursor-pointer"
+                    >
+                      <span
+                        className={`block h-px w-full transition-colors ${
+                          i === photoIdx ? "bg-white" : "bg-white/35 group-hover:bg-white/70"
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Text */}
+            <div className="flex min-h-0 flex-1 flex-col">
+              <div className="flex items-start justify-between gap-6 px-6 pt-6 sm:px-10 sm:pt-9">
+                <span className="inline-flex items-center gap-3 text-[13px] text-neutral-400">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#C79B63]" aria-hidden="true" />
+                  {data.serviceTitle}
+                  <span className="tabular-nums text-neutral-600">{data.serviceStep}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="-mr-2 -mt-2 cursor-pointer p-2 text-neutral-400 transition-colors hover:text-white"
+                  aria-label="Close"
+                >
+                  <X className="h-5 w-5" strokeWidth={1.5} />
+                </button>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-light uppercase tracking-tight text-white">
-                {data.serviceTitle}
-              </h2>
-
-              {/* Project Selector Tabs */}
               {data.projects.length > 1 && (
-                <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-white/5">
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-b border-white/10 px-6 sm:px-10">
                   {data.projects.map((proj, idx) => {
-                    const isActive = idx === activeIdx;
+                    const active = idx === activeIdx;
                     return (
                       <button
-                        key={idx}
+                        key={proj.name}
                         type="button"
                         onClick={() => setActiveIdx(idx)}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                          isActive
-                            ? "bg-[#C79B63] text-[#171717] font-semibold shadow-sm"
-                            : "bg-white/5 text-neutral-400 hover:text-white border border-white/10"
+                        className={`-mb-px cursor-pointer border-b pb-3 text-sm transition-colors ${
+                          active
+                            ? "border-[#C79B63] text-white"
+                            : "border-transparent text-neutral-500 hover:text-neutral-200"
                         }`}
                       >
+                        <span className="mr-2 tabular-nums text-xs text-neutral-600">{String(idx + 1).padStart(2, "0")}</span>
                         {proj.name}
                       </button>
                     );
                   })}
                 </div>
               )}
-            </div>
 
-            {/* Scrollable Body */}
-            <div className="px-6 sm:px-8 py-5 space-y-5 flex-1 overflow-y-auto overscroll-contain">
-              {/* Partner Header */}
-              <div className="flex items-center space-x-4 p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                <div className="w-14 h-14 rounded-lg bg-[#111111] border border-white/10 p-2 flex items-center justify-center shrink-0">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={currentProject.logo}
-                      alt={currentProject.name}
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-lg sm:text-xl font-light uppercase tracking-tight text-white">
-                    {currentProject.name}
-                  </h3>
-                  <p className="text-xs text-neutral-400 font-light mt-0.5">
-                    {currentProject.category}
-                  </p>
-                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider text-[#C79B63] mt-1.5">
-                    {currentProject.tag}
-                  </span>
-                </div>
-              </div>
-
-              {/* Collaboration Overview */}
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 block mb-2 font-medium">
-                  ABOUT THE COLLABORATION
-                </span>
-                <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
-                  {currentProject.summary}
-                </p>
-              </div>
-
-              {/* Key Deliverables */}
-              <div className="pt-4 border-t border-white/5">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 block mb-3 font-medium">
-                  KEY DELIVERABLES
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {currentProject.scope.map((item, i) => (
-                    <div key={i} className="flex items-start space-x-2 text-xs font-light text-neutral-300">
-                      <Check className="w-3.5 h-3.5 text-[#C79B63] shrink-0 mt-0.5" />
-                      <span className="leading-snug">{item}</span>
+              <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-8 sm:px-10">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={project.name}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="relative h-10 w-10 shrink-0">
+                        <Image src={project.logo} alt="" fill className="object-contain brightness-0 invert opacity-90" />
+                      </div>
+                      <p className="text-[13px] leading-snug text-neutral-500">
+                        {project.category}
+                        <br />
+                        <span className="text-[#C79B63]">{project.tag}</span>
+                      </p>
                     </div>
-                  ))}
-                </div>
+
+                    <h2 className="mt-6 text-3xl leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem]">{project.name}</h2>
+
+                    <p className="mt-5 max-w-prose text-[15px] leading-relaxed text-neutral-300">{project.summary}</p>
+
+                    <p className="mt-8 text-[13px] text-neutral-500">What we did</p>
+                    <ul className="mt-3 border-t border-white/10">
+                      {project.scope.map((item) => (
+                        <li key={item} className="flex gap-3 border-b border-white/10 py-2.5 text-sm text-neutral-200">
+                          <span className="mt-[0.6em] h-px w-3 shrink-0 bg-[#C79B63]" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                </AnimatePresence>
               </div>
-            </div>
 
-            {/* Footer */}
-            <div className="px-6 sm:px-8 py-4 border-t border-white/10 bg-[#161616] flex items-center justify-between gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={onClose}
-                className="text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white transition-colors cursor-pointer"
-              >
-                Close
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  if (onStartProject) onStartProject(data.serviceTitle);
-                }}
-                className="px-5 py-2.5 rounded-full bg-[#C79B63] hover:bg-[#d8ab73] text-[#171717] text-xs font-mono uppercase tracking-wider font-semibold transition-all flex items-center space-x-2 cursor-pointer shadow-sm"
-              >
-                <span>Start Project</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <div className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4 text-[13px] sm:px-10">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="cursor-pointer text-neutral-400 transition-colors hover:text-white"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onStartProject?.(data.serviceTitle);
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-white transition-colors hover:text-[#C79B63]"
+                >
+                  Start a project <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           </motion.div>
         </div>

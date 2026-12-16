@@ -12,7 +12,7 @@ import { StripeImage } from "./motion";
 const media = [
   // Branding: The Bowl's own colours and collateral (logo painted on the skate floor)
   { bg: "/images/svc-bg-the-bowl.jpg", card: "/images/card-the-bowl-wall.jpg" },
-  { bg: "/images/svc-bg-2.jpg", card: "/images/card-akua-2.jpg" },
+  { bg: "/images/svc-bg-2.jpg", card: "/images/card-partnership-membumi.jpg" },
   { bg: "/images/svc-bg-3.jpg", card: "/images/intro-forketta.jpg" },
   {
     bg: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=60&w=1600",

@@ -12,4 +12,5 @@ export const partnerLogos: PartnerLogo[] = [
   { name: "Forketta", logo: "/partners/forketta-logo.png", className: "max-h-7 sm:max-h-8 max-w-[95px] sm:max-w-[115px]" },
   { name: "Tiny", logo: "/partners/tiny-logo.png", className: "max-h-10 sm:max-h-12 max-w-[45px] sm:max-w-[55px]" },
   { name: "Mangata", logo: "/partners/mangata-logo.png", className: "max-h-6 sm:max-h-7 max-w-[125px] sm:max-w-[150px]" },
+  { name: "Sean Royale", logo: "/partners/sean-royale-logo.png", className: "max-h-10 sm:max-h-12 max-w-[60px] sm:max-w-[70px]" },
 ];

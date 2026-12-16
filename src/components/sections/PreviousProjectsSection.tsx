@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { SectionLabel } from "@/components/home/ui";
 import { LineReveal, RowReveal } from "@/components/home/motion";
@@ -11,6 +11,75 @@ type Open = { client: ClientProject; index: number } | null;
 /** Only real files open in the lightbox; dummy tiles are skipped. */
 const realMedia = (c: ClientProject) => c.media.filter((m) => m.type !== "placeholder");
 const realIndex = (c: ClientProject, i: number) => (realMedia(c) as ProjectMedia[]).indexOf(c.media[i]);
+
+/** Horizontal strip with arrow buttons + edge fades, so desktop users can see there is more. */
+function WorkStrip({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      setCanLeft(el.scrollLeft > 4);
+      setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    el.addEventListener("load", update, true); // lazy images change the width
+    window.addEventListener("resize", update);
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      el.removeEventListener("load", update, true);
+      window.removeEventListener("resize", update);
+      ro.disconnect();
+    };
+  }, []);
+
+  const go = (dir: number) => {
+    const el = ref.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  const arrow =
+    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#171717]/85 text-white backdrop-blur-sm transition-colors hover:border-[#C79B63] hover:bg-[#C79B63] hover:text-[#171717] sm:flex";
+
+  return (
+    <div className="relative">
+      <div
+        ref={ref}
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:snap-none sm:gap-4 sm:px-0"
+      >
+        {children}
+      </div>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-y-0 left-0 hidden w-20 bg-gradient-to-r from-[#171717] to-transparent transition-opacity duration-300 sm:block ${
+          canLeft ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-y-0 right-0 hidden w-20 bg-gradient-to-l from-[#171717] to-transparent transition-opacity duration-300 sm:block ${
+          canRight ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      {canLeft && (
+        <button type="button" onClick={() => go(-1)} className={`${arrow} left-3`} aria-label="Scroll left">
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+      )}
+      {canRight && (
+        <button type="button" onClick={() => go(1)} className={`${arrow} right-3`} aria-label="Scroll right">
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function PreviousProjectsSection() {
   const [filter, setFilter] = useState<string>("All");
@@ -118,7 +187,7 @@ export default function PreviousProjectsSection() {
                 {/* work strip */}
                 <div data-part className="min-w-0 lg:col-span-8">
                   {client.media.length > 0 ? (
-                    <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:snap-none sm:gap-4 sm:px-0">
+                    <WorkStrip>
                       {client.media.map((m, i) => {
                         const landscape = m.shape === "landscape";
                         if (m.type === "placeholder") {
@@ -171,7 +240,7 @@ export default function PreviousProjectsSection() {
                           </button>
                         );
                       })}
-                    </div>
+                    </WorkStrip>
                   ) : (
                     <div className="flex h-40 items-center justify-center border border-dashed border-white/15 sm:h-72">
                       <img
