@@ -13,7 +13,7 @@ export default function HomeIntro() {
         <div className="grid lg:grid-cols-12">
           <ParallaxImage
             src="/images/svc-bg-3.jpg"
-            alt="A shared table of dishes at Forketta, Seminyak"
+            alt="A shared table of dishes at Forketta, Sanur"
             className="aspect-[16/10] w-full lg:col-span-8 lg:col-start-4"
             amount={8}
           />

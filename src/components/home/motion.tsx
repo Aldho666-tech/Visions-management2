@@ -267,10 +267,10 @@ export function VelocityMarquee({ text, baseSpeed = 40 }: { text: string; baseSp
       <div ref={trackRef} className="flex w-max items-center whitespace-nowrap will-change-transform">
         {[...items, ...items].map((t, i) => (
           <span key={i} className="flex items-center">
-            <span className="px-6 text-[15vw] leading-none font-light tracking-[-0.04em] sm:px-10 sm:text-[10vw]">
+            <span className="px-4 text-[9vw] leading-none font-light tracking-[-0.03em] sm:px-7 sm:text-[5vw]">
               {t}
             </span>
-            <span className="h-3 w-3 rounded-full bg-[#C79B63] sm:h-4 sm:w-4" />
+            <span className="h-2 w-2 rounded-full bg-[#C79B63] sm:h-2.5 sm:w-2.5" />
           </span>
         ))}
       </div>

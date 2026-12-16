@@ -14,13 +14,13 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onExploreWork }: HeroSectionProps) {
   const marqueeItems = [
-    "STRATEGIC PARTNERSHIP",
+    "Branding",
     "•",
-    "THE RIGHT PARTNERS CHANGE EVERYTHING",
+    "Partnership Management",
     "•",
-    "COMMUNITY & COLLABORATION",
+    "Digital Presence",
     "•",
-    "VISIONS MANAGEMENT",
+    "Content Producing",
     "•",
   ];
 
@@ -118,7 +118,7 @@ export default function HeroSection({ onExploreWork }: HeroSectionProps) {
             </div>
 
             <div className="text-center text-[10px] xs:text-[11px] sm:text-xs text-neutral-300 max-w-xl mx-auto leading-relaxed px-2 truncate sm:whitespace-normal">
-              Visions Management — Connecting business to the right partners.
+              Visions Management — Your Business Buddies
             </div>
 
             <div

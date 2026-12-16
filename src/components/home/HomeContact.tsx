@@ -16,7 +16,7 @@ export default function HomeContact({ onOpenProjectModal }: HomeContactProps) {
       <div className="relative min-h-[55vh] lg:min-h-0">
         <ParallaxImage
           src="/images/intro-akua.jpg"
-          alt="Guests dining at Akua Mediterranean, Jimbaran"
+          alt="Eggs benedict at Akua Mediterranean, South Kuta"
           className="absolute inset-0"
           amount={7}
           scale={1.15}
@@ -42,12 +42,12 @@ export default function HomeContact({ onOpenProjectModal }: HomeContactProps) {
             </a>
             <p className="mt-6 text-xs uppercase tracking-[0.14em] text-neutral-500">WhatsApp</p>
             <a
-              href="https://wa.me/6281234567890"
+              href="https://wa.me/6288231319267"
               target="_blank"
               rel="noreferrer"
               className="mt-1 block text-xl hover:text-[#9A7442]"
             >
-              +62 812 3456 7890
+              +62 882-3131-9267
             </a>
           </div>
 

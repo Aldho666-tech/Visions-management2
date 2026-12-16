@@ -81,12 +81,12 @@ export default function ContactSection({ onOpenProjectModal }: ContactSectionPro
                   <dt className="text-[11px] tracking-[0.14em] text-neutral-500">WHATSAPP DIRECT</dt>
                   <dd className="mt-1.5">
                     <a
-                      href="https://wa.me/6281234567890"
+                      href="https://wa.me/6288231319267"
                       target="_blank"
                       rel="noreferrer"
                       className="text-lg hover:text-[#C79B63] sm:text-xl"
                     >
-                      +62 812 3456 7890
+                      +62 882-3131-9267
                     </a>
                   </dd>
                 </div>

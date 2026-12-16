@@ -26,7 +26,7 @@ export default function TestimonialsSection() {
         <Reveal>
           <span className="eyebrow text-[#C79B63]">Our philosophy</span>
           <h2 className="mt-5 text-3xl leading-[1.1] sm:text-5xl">
-            Building partnerships that create lasting value
+            Your business buddies
           </h2>
         </Reveal>
         <blockquote className="mt-10 border-l border-[#C79B63] pl-6 sm:pl-8">
@@ -38,7 +38,7 @@ export default function TestimonialsSection() {
             containerClassName="my-0!"
             textClassName="font-normal! font-display text-2xl! sm:text-[2rem]! leading-snug! text-neutral-100"
           >
-            {"\u201CWe believe successful businesses don\u2019t grow alone. By connecting brands, businesses, and communities, we create strategic partnerships that strengthen networks, unlock new opportunities, and deliver measurable business value.\u201D"}
+            {"“We believe every business deserves a good buddy along the way. By working alongside brands, understanding their vision, and connecting them with the right people and opportunities, we help turn ideas into meaningful progress. As your business buddies, we’re here to work alongside you, bring ideas to life, and help your business find new ways to grow.”"}
           </ScrollReveal>
         </blockquote>
       </div>

@@ -10,10 +10,8 @@ import { StripeImage } from "./motion";
 
 /* One full-screen photo + one card image per service. */
 const media = [
-  {
-    bg: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=60&w=1600",
-    card: "/images/intro-akua.jpg",
-  },
+  // Branding: The Bowl's own colours and collateral (logo painted on the skate floor)
+  { bg: "/images/svc-bg-the-bowl.jpg", card: "/images/card-the-bowl-wall.jpg" },
   { bg: "/images/svc-bg-2.jpg", card: "/images/card-akua-2.jpg" },
   { bg: "/images/svc-bg-3.jpg", card: "/images/intro-forketta.jpg" },
   {
@@ -79,7 +77,7 @@ function ServiceCard({
             onClick={() => onProjects(0)}
             className="inline-flex items-center gap-1.5 text-neutral-700 transition-colors hover:text-[#9A7442]"
           >
-            Previous work <ArrowUpRight className="h-3.5 w-3.5" />
+            Previous project <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
@@ -181,7 +179,7 @@ function ServiceStack({
                     onClick={() => onProjects(card, 0)}
                     className="inline-flex items-center gap-1.5 text-neutral-700 transition-colors hover:text-[#9A7442]"
                   >
-                    Previous work <ArrowUpRight className="h-3.5 w-3.5" />
+                    Previous project <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
@@ -272,7 +270,11 @@ export default function HomeServices({ onOpenProjectModal }: HomeServicesProps) 
           {cards.map((c, i) => (
             <StripeImage key={c.id} src={media[c.id % media.length].bg} shown={i === 0 || i <= active} z={i} />
           ))}
-          <div className="absolute inset-0 z-[6] bg-gradient-to-b from-black/60 via-black/50 to-black/65" />
+          <div
+            className={`absolute inset-0 z-[6] bg-gradient-to-b from-black/60 via-black/50 to-black/65 transition-opacity duration-700 ${
+              active === 0 ? "opacity-0" : "opacity-100"
+            }`}
+          />
 
           {/* left: label + service index */}
           <div className="absolute left-8 top-1/2 z-10 hidden -translate-y-1/2 lg:block xl:left-12">

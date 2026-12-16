@@ -30,37 +30,45 @@ export const clientProjects: ClientProject[] = [
     name: "Balisabi",
     logo: "/partners/balisabi-logo.png",
     categories: ["Content Producing", "Design"],
-    // DUMMY: replace with the Christmas video + brochure/design files
     media: [
-      dummy("Christmas video", "video"),
-      dummy("Brochure design"),
-      dummy("Brochure design"),
-      dummy("Design", "image", "landscape"),
+      { type: "video", src: "/projects/balisabi/balisabi-christmas.mp4", poster: "/projects/balisabi/poster-christmas.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-1.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-2.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/balisabi/balisabi-3.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-4.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/balisabi/balisabi-5.jpg" },
     ],
   },
   {
     name: "The Bowl",
     logo: "/partners/the-bowl-logo.png",
     categories: ["Branding", "Social Media Management", "Partnership", "Menu Design"],
-    // DUMMY entries at the end: replace with branding + menu design files
     media: [
       { type: "video", src: "/projects/the-bowl/the-bowl-reel-1.mp4", poster: "/projects/the-bowl/poster-1.jpg" },
       { type: "video", src: "/projects/the-bowl/the-bowl-reel-2.mp4", poster: "/projects/the-bowl/poster-2.jpg" },
-      { type: "video", src: "/projects/the-bowl/the-bowl-reel-3.mp4", poster: "/projects/the-bowl/poster-3.jpg" },
-      { type: "video", src: "/projects/the-bowl/the-bowl-reel-4.mp4", poster: "/projects/the-bowl/poster-4.jpg" },
-      dummy("Branding", "image", "landscape"),
-      dummy("Menu design"),
+      { type: "video", src: "/projects/the-bowl/the-bowl-sneak-peek.mp4", poster: "/projects/the-bowl/poster-sneak-peek.jpg", shape: "landscape" },
+      { type: "video", src: "/projects/the-bowl/the-bowl-skate-vinyl.mp4", poster: "/projects/the-bowl/poster-skate-vinyl.jpg" },
+      { type: "video", src: "/projects/the-bowl/the-bowl-menu.mp4", poster: "/projects/the-bowl/poster-menu.jpg" },
+      { type: "video", src: "/projects/the-bowl/the-bowl-open.mp4", poster: "/projects/the-bowl/poster-open.jpg" },
+      // Branding: public pages of the Graphic Standard Manual only
+      { type: "image", src: "/projects/the-bowl/the-bowl-brand-1.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/the-bowl/the-bowl-brand-2.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/the-bowl/the-bowl-brand-3.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/the-bowl/the-bowl-brand-4.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/the-bowl/the-bowl-brand-5.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/the-bowl/the-bowl-brand-6.jpg", shape: "landscape" },
     ],
   },
   {
     name: "Gili Gili Fast Boat",
     logo: "/partners/gili-gili-logo.png",
     categories: ["Social Media Management", "Meta & Google Ads Management"],
-    // DUMMY: replace with social media + ads work
     media: [
-      dummy("Social media post"),
-      dummy("Social media post"),
-      dummy("Meta / Google ad", "image", "landscape"),
+      { type: "video", src: "/projects/gili-gili/gili-reel-1.mp4", poster: "/projects/gili-gili/poster-1.jpg" },
+      { type: "video", src: "/projects/gili-gili/gili-reel-2.mp4", poster: "/projects/gili-gili/poster-2.jpg" },
+      { type: "video", src: "/projects/gili-gili/gili-reel-3.mp4", poster: "/projects/gili-gili/poster-3.jpg" },
+      { type: "video", src: "/projects/gili-gili/gili-reel-4.mp4", poster: "/projects/gili-gili/poster-4.jpg" },
+      { type: "video", src: "/projects/gili-gili/gili-reel-5.mp4", poster: "/projects/gili-gili/poster-5.jpg" },
     ],
   },
   {
@@ -82,35 +90,50 @@ export const clientProjects: ClientProject[] = [
     name: "Forketta",
     logo: "/partners/forketta-logo.png",
     categories: ["Content Producing", "Menu Photoshoot"],
-    // kept to a few photos on purpose (client request)
     media: [
       { type: "image", src: "/projects/forketta/forketta-1.jpg" },
       { type: "image", src: "/projects/forketta/forketta-2.jpg" },
       { type: "image", src: "/projects/forketta/forketta-3.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/forketta/forketta-5.jpg" },
+      { type: "image", src: "/projects/forketta/forketta-4.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/forketta/forketta-6.jpg", shape: "landscape" },
     ],
   },
   {
     name: "Akua Mediterranean",
     logo: "/partners/akua-logo.png",
     categories: ["Content Producing", "Menu Photoshoot"],
-    // kept to a few photos on purpose (client request)
     media: [
       { type: "image", src: "/projects/akua/akua-1.jpg" },
       { type: "image", src: "/projects/akua/akua-2.jpg" },
+      { type: "image", src: "/projects/akua/akua-4.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/akua/akua-3.jpg" },
+      { type: "image", src: "/projects/akua/akua-6.jpg" },
+      { type: "image", src: "/projects/akua/akua-5.jpg", shape: "landscape" },
     ],
   },
   {
     name: "Loomie",
     logo: "/partners/loomie-logo.png",
     categories: ["Branding"],
-    // DUMMY: replace with branding files
-    media: [dummy("Logo & branding", "image", "landscape"), dummy("Brand application")],
+    // Public pages of the brand guideline only (logo, colours, packaging mockups)
+    media: [
+      { type: "image", src: "/projects/loomie/loomie-1.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/loomie/loomie-2.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/loomie/loomie-3.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/loomie/loomie-4.jpg", shape: "landscape" },
+      { type: "image", src: "/projects/loomie/loomie-5.jpg", shape: "landscape" },
+    ],
   },
   {
     name: "Mangata Residence",
     logo: "/partners/mangata-logo.png",
     categories: ["Social Media Management"],
-    // DUMMY: replace with social media work
-    media: [dummy("Social media post"), dummy("Social media reel", "video"), dummy("Social media post")],
+    media: [
+      { type: "video", src: "/projects/mangata/mangata-reel-1.mp4", poster: "/projects/mangata/poster-1.jpg" },
+      { type: "video", src: "/projects/mangata/mangata-reel-2.mp4", poster: "/projects/mangata/poster-2.jpg" },
+      { type: "video", src: "/projects/mangata/mangata-reel-3.mp4", poster: "/projects/mangata/poster-3.jpg" },
+      { type: "video", src: "/projects/mangata/mangata-reel-4.mp4", poster: "/projects/mangata/poster-4.jpg" },
+    ],
   },
 ];

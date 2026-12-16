@@ -35,7 +35,7 @@ export const serviceCards: ServiceCardItem[] = [
     previousProjects: [
       {
         name: "Loomie",
-        category: "Canggu · Artisan Bakery & Cafe",
+        category: "Bali · Family Clothing Brand",
         logo: "/partners/loomie-logo.png",
         tag: "Brand Identity",
         summary: "Brand identity for Loomie, from defining the brand's character and positioning to the logo and visual identity used across its touchpoints.",
@@ -47,10 +47,10 @@ export const serviceCards: ServiceCardItem[] = [
       },
       {
         name: "The Bowl",
-        category: "Canggu & Seminyak · Healthy Dining & Lifestyle",
+        category: "Bingin, Bali · Healthy Dining & Lifestyle",
         logo: "/partners/the-bowl-logo.png",
         tag: "Branding & Menu Design",
-        summary: "Branding and menu design for The Bowl Bali, keeping one consistent identity across both of its locations.",
+        summary: "Branding and menu design for The Bowl Bali, keeping one consistent identity across every customer touchpoint.",
         scope: [
           "Brand Identity Development",
           "Menu Design",
@@ -81,7 +81,7 @@ export const serviceCards: ServiceCardItem[] = [
     previousProjects: [
       {
         name: "Tiny Cafe Bali",
-        category: "Bali · Café & Dining",
+        category: "Canggu, Bali · Café & Dining",
         logo: "/partners/tiny-logo.png",
         tag: "Partnership & Event Management",
         summary: "Partnership management for Tiny Cafe Bali, connecting the café with relevant local businesses and communities through collaborations and events.",
@@ -94,7 +94,7 @@ export const serviceCards: ServiceCardItem[] = [
       },
       {
         name: "Gili Gili Fast Boat",
-        category: "Padangbai & Gili Islands · Fast Boat & Marine Travel",
+        category: "Kuta, Bali · Fast Boat & Marine Travel",
         logo: "/partners/gili-gili-logo.png",
         tag: "Partner Network & Referrals",
         summary: "Building partner relationships for Gili Gili Fast Boat with villas and concierges across Bali, turning them into a steady referral channel for sea crossings.",
@@ -128,10 +128,10 @@ export const serviceCards: ServiceCardItem[] = [
     previousProjects: [
       {
         name: "The Bowl",
-        category: "Canggu & Seminyak · Healthy Dining & Lifestyle",
+        category: "Bingin, Bali · Healthy Dining & Lifestyle",
         logo: "/partners/the-bowl-logo.png",
         tag: "Digital Presence & Creator Collaborations",
-        summary: "Content direction, social media architecture, and local creator partnerships for The Bowl Bali. We aligned community storytelling with everyday dining experiences, driving consistent footfall across their Canggu and Seminyak locations.",
+        summary: "Content direction, social media architecture, and local creator partnerships for The Bowl Bali. We aligned community storytelling with everyday dining experiences, driving consistent footfall to The Bowl in Bingin.",
         scope: [
           "Content Production & Social Architecture",
           "Meta Ads & Audience Targeting",
@@ -141,7 +141,7 @@ export const serviceCards: ServiceCardItem[] = [
       },
       {
         name: "Gili Gili Fast Boat",
-        category: "Padangbai & Gili Islands · Fast Boat & Marine Travel",
+        category: "Kuta, Bali · Fast Boat & Marine Travel",
         logo: "/partners/gili-gili-logo.png",
         tag: "Digital Channels & Web Experience",
         summary: "Digital channel structuring and direct booking touchpoints for premier sea crossings between Bali, Lombok, and the Gili Islands. We connected online traveler discovery with partner villa concierges across Bali.",
@@ -154,7 +154,7 @@ export const serviceCards: ServiceCardItem[] = [
       },
       {
         name: "Mangata Residence",
-        category: "Bali · Residence & Stays",
+        category: "Sanur, Bali · Residence & Stays",
         logo: "/partners/mangata-logo.png",
         tag: "Social Media Management",
         summary: "Day-to-day social media management for Mangata Residence, keeping the residence's feed consistent, on-brand, and active for future guests.",
@@ -185,7 +185,7 @@ export const serviceCards: ServiceCardItem[] = [
     previousProjects: [
       {
         name: "Akua Mediterranean",
-        category: "Jimbaran · Beachfront Dining & Lounge",
+        category: "South Kuta, Bali · Beachfront Dining & Lounge",
         logo: "/partners/akua-logo.png",
         tag: "Content Production & Menu Photoshoot",
         summary: "Content production and menu photoshoots for Akua Mediterranean, capturing its beachfront dining for social media and promotions.",
@@ -197,7 +197,7 @@ export const serviceCards: ServiceCardItem[] = [
       },
       {
         name: "Forketta",
-        category: "Seminyak · Italian Dining Experience",
+        category: "Sanur, Bali · Italian Dining Experience",
         logo: "/partners/forketta-logo.png",
         tag: "Content Production & Menu Photoshoot",
         summary: "Content production and menu photoshoots for Forketta, showing its dishes and dining experience for online platforms.",
@@ -209,7 +209,7 @@ export const serviceCards: ServiceCardItem[] = [
       },
       {
         name: "Tiny Cafe Bali",
-        category: "Bali · Café & Dining",
+        category: "Canggu, Bali · Café & Dining",
         logo: "/partners/tiny-logo.png",
         tag: "Content Production",
         summary: "Reels and video content for Tiny Cafe Bali, made for its social media and promotions.",
@@ -221,7 +221,7 @@ export const serviceCards: ServiceCardItem[] = [
       },
       {
         name: "Balisabi",
-        category: "Bali · Modern Apparel & Lifestyle",
+        category: "Sanur & Ungasan, Bali · Poké Bowl Bar",
         logo: "/partners/balisabi-logo.png",
         tag: "Video & Design",
         summary: "Christmas video production and printed design, such as brochures, for Balisabi.",
@@ -242,7 +242,7 @@ export const visibleServiceCards: ServiceCardItem[] = serviceCards.filter((c) =>
 
 /** Client photo shown with each service (same order as serviceCards). */
 export const serviceImages = [
-  "/images/intro-akua.jpg",
+  "/images/card-the-bowl-packaging.jpg",
   "/images/card-akua-2.jpg",
   "/images/intro-forketta.jpg",
   "/images/card-forketta-1.jpg",

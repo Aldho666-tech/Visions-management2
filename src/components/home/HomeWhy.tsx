@@ -59,7 +59,7 @@ export default function HomeWhy() {
       <div className="relative order-1 min-h-[60vh] lg:order-2 lg:min-h-0">
         <ParallaxImage
           src="/images/card-forketta-1.jpg"
-          alt="Signature seafood pizza at Forketta, Seminyak"
+          alt="Pizza at Forketta, Sanur"
           className="absolute inset-0"
           amount={7}
           scale={1.15}

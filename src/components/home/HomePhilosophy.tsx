@@ -19,7 +19,7 @@ export default function HomePhilosophy() {
               as="h2"
               indent="12%"
               className="text-[2.2rem] leading-[1.12] tracking-[-0.02em] sm:text-5xl lg:text-[3.4rem]"
-              segments={[{ t: "Building partnerships that " }, { t: "create lasting value.", gold: true }]}
+              segments={[{ t: "Your business " }, { t: "buddies", gold: true }]}
             />
 
             <div className="mt-10 max-w-2xl">
@@ -31,7 +31,7 @@ export default function HomePhilosophy() {
                 containerClassName="my-0!"
                 textClassName="font-normal! font-display text-2xl! sm:text-[1.9rem]! leading-snug! text-neutral-200"
               >
-                {"“We believe successful businesses don’t grow alone. By connecting brands, businesses, and communities, we create strategic partnerships that strengthen networks, unlock new opportunities, and deliver measurable business value.”"}
+                {"“We believe every business deserves a good buddy along the way. By working alongside brands, understanding their vision, and connecting them with the right people and opportunities, we help turn ideas into meaningful progress. As your business buddies, we’re here to work alongside you, bring ideas to life, and help your business find new ways to grow.”"}
               </ScrollReveal>
             </div>
 

@@ -144,7 +144,7 @@ export default function ServicesSection({ onOpenProjectModal }: ServicesSectionP
                       onClick={() => handleOpenDocumentation(card, 0)}
                       className="inline-flex items-center gap-1.5 text-neutral-300 hover:text-[#C79B63]"
                     >
-                      Previous work <ArrowUpRight className="h-3.5 w-3.5" />
+                      Previous project <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"

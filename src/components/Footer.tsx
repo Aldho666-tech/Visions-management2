@@ -55,8 +55,8 @@ export default function Footer({}: FooterProps) {
             <a href="mailto:hello@visionsmanagement.id" className="hover:text-white">
               hello@visionsmanagement.id
             </a>
-            <a href="tel:+6281234567890" className="hover:text-white">
-              +62 812 3456 7890
+            <a href="https://wa.me/6288231319267" target="_blank" rel="noreferrer" className="hover:text-white">
+              +62 882-3131-9267
             </a>
             <Link href="/policies-and-terms" className="hover:text-white">
               Policies and Terms

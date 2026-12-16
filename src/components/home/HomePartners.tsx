@@ -10,7 +10,7 @@ import { LineReveal, VelocityMarquee } from "./motion";
 export default function HomePartners() {
   return (
     <section id="partners" className="overflow-hidden bg-[#171717] pb-20 pt-24 text-[#F3EFE7] sm:pb-28 sm:pt-32">
-      <VelocityMarquee text="Partners & Clients" baseSpeed={45} />
+      <VelocityMarquee text="Clients & Partners" baseSpeed={45} />
 
       <div className="mx-auto mt-16 grid max-w-[1360px] gap-10 px-5 sm:mt-20 sm:px-10 lg:grid-cols-12">
         <div className="lg:col-span-3">
