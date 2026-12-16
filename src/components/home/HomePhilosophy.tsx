@@ -45,8 +45,8 @@ export default function HomePhilosophy() {
         {/* staggered photo pair */}
         <div className="mt-20 grid grid-cols-12 gap-4 sm:mt-28 sm:gap-6">
           <ParallaxImage
-            src="/images/card-akua-2.jpg"
-            alt="Shared plates at Akua Mediterranean"
+            src="/images/philosophy-balisabi-team.jpg"
+            alt="The Balisabi team"
             className="col-span-5 aspect-[4/5] w-full sm:col-span-4 sm:col-start-1"
             amount={10}
           />

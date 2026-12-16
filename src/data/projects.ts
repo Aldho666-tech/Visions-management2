@@ -32,11 +32,14 @@ export const clientProjects: ClientProject[] = [
     categories: ["Content Producing", "Design"],
     media: [
       { type: "video", src: "/projects/balisabi/balisabi-christmas.mp4", poster: "/projects/balisabi/poster-christmas.jpg" },
-      { type: "image", src: "/projects/balisabi/balisabi-1.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-staff.jpg" },
       { type: "image", src: "/projects/balisabi/balisabi-2.jpg", shape: "landscape" },
-      { type: "image", src: "/projects/balisabi/balisabi-3.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-guest.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-team.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-1.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-guests.jpg" },
       { type: "image", src: "/projects/balisabi/balisabi-4.jpg", shape: "landscape" },
-      { type: "image", src: "/projects/balisabi/balisabi-5.jpg" },
+      { type: "image", src: "/projects/balisabi/balisabi-open.jpg" },
     ],
   },
   {
