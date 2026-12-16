@@ -746,6 +746,90 @@ export default function AboutPreviousProjectsSection() {
       aspectRatio: "portrait",
       tag: "Partnership Management",
     },
+    {
+      id: "membumi-7",
+      category: "partnership-management",
+      brand: "Membumi Project",
+      brandCategory: "Canggu, Bali · Eco printing workshop at Tiny Cafe Bali",
+      brandLogo: "/partners/membumi-logo.png",
+      type: "video",
+      src: "/projects/membumi/membumi-7.mp4",
+      poster: "/projects/membumi/poster-7.jpg",
+      title: "Membumi Project",
+      subtitle: "",
+      aspectRatio: "portrait",
+      tag: "Partnership Management",
+    },
+    {
+      id: "membumi-8",
+      category: "partnership-management",
+      brand: "Membumi Project",
+      brandCategory: "Canggu, Bali · Eco printing workshop at Tiny Cafe Bali",
+      brandLogo: "/partners/membumi-logo.png",
+      type: "video",
+      src: "/projects/membumi/membumi-8.mp4",
+      poster: "/projects/membumi/poster-8.jpg",
+      title: "Membumi Project",
+      subtitle: "",
+      aspectRatio: "portrait",
+      tag: "Partnership Management",
+    },
+    {
+      id: "membumi-9",
+      category: "partnership-management",
+      brand: "Membumi Project",
+      brandCategory: "Canggu, Bali · Eco printing workshop at Tiny Cafe Bali",
+      brandLogo: "/partners/membumi-logo.png",
+      type: "video",
+      src: "/projects/membumi/membumi-9.mp4",
+      poster: "/projects/membumi/poster-9.jpg",
+      title: "Membumi Project",
+      subtitle: "",
+      aspectRatio: "portrait",
+      tag: "Partnership Management",
+    },
+    {
+      id: "membumi-10",
+      category: "partnership-management",
+      brand: "Membumi Project",
+      brandCategory: "Canggu, Bali · Eco printing workshop at Tiny Cafe Bali",
+      brandLogo: "/partners/membumi-logo.png",
+      type: "video",
+      src: "/projects/membumi/membumi-10.mp4",
+      poster: "/projects/membumi/poster-10.jpg",
+      title: "Membumi Project",
+      subtitle: "",
+      aspectRatio: "portrait",
+      tag: "Partnership Management",
+    },
+    {
+      id: "membumi-11",
+      category: "partnership-management",
+      brand: "Membumi Project",
+      brandCategory: "Canggu, Bali · Eco printing workshop at Tiny Cafe Bali",
+      brandLogo: "/partners/membumi-logo.png",
+      type: "video",
+      src: "/projects/membumi/membumi-11.mp4",
+      poster: "/projects/membumi/poster-11.jpg",
+      title: "Membumi Project",
+      subtitle: "",
+      aspectRatio: "portrait",
+      tag: "Partnership Management",
+    },
+    {
+      id: "membumi-12",
+      category: "partnership-management",
+      brand: "Membumi Project",
+      brandCategory: "Canggu, Bali · Eco printing workshop at Tiny Cafe Bali",
+      brandLogo: "/partners/membumi-logo.png",
+      type: "video",
+      src: "/projects/membumi/membumi-12.mp4",
+      poster: "/projects/membumi/poster-12.jpg",
+      title: "Membumi Project",
+      subtitle: "",
+      aspectRatio: "portrait",
+      tag: "Partnership Management",
+    },
   ];
 
   const filteredItems = useMemo(() => {
@@ -754,22 +838,25 @@ export default function AboutPreviousProjectsSection() {
   }, [activeTab]);
 
   // Distribute items evenly into 3 columns for Masonry layout on desktop, 2 on tablet, 1 on mobile
-  const columns3 = useMemo(() => {
-    const cols: MediaItem[][] = [[], [], []];
-    filteredItems.forEach((item, i) => {
-      cols[i % 3].push(item);
+  // Masonry: each item goes to the currently shortest column, so the columns end at about the same height
+  // (the middle column starts lower because of its top offset).
+  const balance = (items: MediaItem[], offsets: number[]) => {
+    const cols: MediaItem[][] = offsets.map(() => []);
+    const heights = [...offsets];
+    const unit = (item: MediaItem) =>
+      (item.aspectRatio === "landscape" ? 0.625 : item.aspectRatio === "square" ? 1 : 1.25) + 0.3;
+    items.forEach((item) => {
+      const i = heights.indexOf(Math.min(...heights));
+      cols[i].push(item);
+      heights[i] += unit(item);
     });
     return cols;
-  }, [filteredItems]);
+  };
+
+  const columns3 = useMemo(() => balance(filteredItems, [0, 0.25, 0]), [filteredItems]);
 
   const selectedItem = selectedIdx !== null ? filteredItems[selectedIdx] : null;
-  const columns2 = useMemo(() => {
-    const cols: MediaItem[][] = [[], []];
-    filteredItems.forEach((item, i) => {
-      cols[i % 2].push(item);
-    });
-    return cols;
-  }, [filteredItems]);
+  const columns2 = useMemo(() => balance(filteredItems, [0, 0.2]), [filteredItems]);
 
   const renderItem = (item: MediaItem) => {
     const globalIndex = filteredItems.findIndex((fi) => fi.id === item.id);
