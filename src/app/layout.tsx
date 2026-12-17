@@ -41,6 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  verification: { google: "fWV3yJc8AcplRBdnJlqS5i6-hNNVxiqeFBNv5aLTnDE" },
 };
 
 export default function RootLayout({

@@ -16,6 +16,7 @@ const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Partners", href: "/partners" },
   { name: "News & Events", href: "/news" },
+  { name: "Careers", href: "/careers" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -54,7 +55,7 @@ export default function Navbar({ onOpenProjectModal }: NavbarProps) {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm lg:flex">
+        <nav className="hidden items-center gap-6 whitespace-nowrap text-sm xl:flex 2xl:gap-8">
           {navLinks.map((link) => {
             const active = (pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/")));
             return (
@@ -73,13 +74,13 @@ export default function Navbar({ onOpenProjectModal }: NavbarProps) {
         <div className="flex items-center gap-3">
           <button
             onClick={onOpenProjectModal}
-            className="hidden border border-white/40 px-5 py-2 text-sm transition-colors hover:border-white hover:bg-white hover:text-[#171717] sm:inline-flex"
+            className="hidden border border-white/40 px-5 py-2 text-sm transition-colors hover:border-white hover:bg-white hover:text-[#171717] sm:inline-flex whitespace-nowrap"
           >
             Collab with us
           </button>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="p-1 lg:hidden"
+            className="p-1 xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -90,7 +91,7 @@ export default function Navbar({ onOpenProjectModal }: NavbarProps) {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-x-0 bottom-0 top-16 bg-[#171717] px-5 pb-10 pt-6 transition-opacity duration-200 sm:top-20 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-16 bg-[#171717] px-5 pb-10 pt-6 transition-opacity duration-200 sm:top-20 xl:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
