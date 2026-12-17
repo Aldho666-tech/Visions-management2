@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Briefcase, CheckCircle2, Clapperboard, Link2, MapPin, Users, Wallet, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, ChevronDown, CheckCircle2, Clapperboard, Link2, MapPin, Users, Wallet, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import ParallaxFlowSection from "@/components/ui/ParallaxFlowSection";
@@ -14,8 +14,6 @@ import TalentModal from "@/components/Modals/TalentModal";
 import CustomCursor from "@/components/ui/CustomCursor";
 import { CAREERS_EMAIL, jobs, type Job } from "@/data/careers";
 import { waLink } from "@/data/news";
-
-const OPEN_APPLICATION = "Open Application";
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
@@ -99,10 +97,11 @@ function Modal({ open, onClose, label, children, wide }: { open: boolean; onClos
 
 /* ---------------- application form ---------------- */
 
-function ApplyForm({ position, compact }: { position: string; compact?: boolean }) {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", portfolio: "", message: "" });
+function ApplyForm({ position: fixedPosition, roles, compact }: { position?: string; roles?: string[]; compact?: boolean }) {
+  const [form, setForm] = useState({ role: "", name: "", email: "", phone: "", portfolio: "", message: "" });
+  const position = fixedPosition ?? form.role;
   const [sent, setSent] = useState(false);
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
   const lines = [
@@ -150,6 +149,29 @@ function ApplyForm({ position, compact }: { position: string; compact?: boolean 
         Tell us a bit about yourself and share your portfolio so we can get to know your work better.
       </p>
       <div className="mt-6 space-y-4">
+        {!fixedPosition && roles && (
+          <label className="block text-[13px] font-medium text-neutral-800">
+            Role <span className="text-[#9A7442]">*</span>
+            <span className="relative block">
+            <select
+              required
+              value={form.role}
+              onChange={set("role")}
+              className={`${field} cursor-pointer appearance-none pr-11 ${form.role ? "" : "text-neutral-400"}`}
+            >
+              <option value="" disabled>
+                Choose the role you&apos;re applying for
+              </option>
+              {roles.map((r) => (
+                <option key={r} value={r} className="text-[#171717]">
+                  {r}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 mt-[3px] h-4 w-4 -translate-y-1/2 text-neutral-500" strokeWidth={1.6} />
+            </span>
+          </label>
+        )}
         <label className="block text-[13px] font-medium text-neutral-800">
           Full Name <span className="text-[#9A7442]">*</span>
           <input required value={form.name} onChange={set("name")} placeholder="Your full name" className={field} />
@@ -405,9 +427,9 @@ export default function CareersPage() {
         </Modal>
         <Modal open={general} onClose={() => setGeneral(false)} label="Apply now">
           <div className="p-6 sm:p-10">
-            <Label>{OPEN_APPLICATION}</Label>
+            <Label>Ready to apply</Label>
             <div className="mt-4">
-              <ApplyForm position={OPEN_APPLICATION} compact />
+              <ApplyForm roles={jobs.filter((j) => j.open !== false).map((j) => j.title)} compact />
             </div>
           </div>
         </Modal>
