@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Briefcase, MapPin, Wallet, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, CheckCircle2, Clapperboard, Link2, MapPin, Users, Wallet, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import ParallaxFlowSection from "@/components/ui/ParallaxFlowSection";
@@ -12,49 +12,38 @@ import Footer from "@/components/Footer";
 import ProjectModal from "@/components/Modals/ProjectModal";
 import TalentModal from "@/components/Modals/TalentModal";
 import CustomCursor from "@/components/ui/CustomCursor";
-import { CAREERS_EMAIL, formatPosted, jobs, type Job } from "@/data/careers";
+import { CAREERS_EMAIL, jobs, type Job } from "@/data/careers";
 import { waLink } from "@/data/news";
 
 const OPEN_APPLICATION = "Open Application";
 
-function Label({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
+function Label({ children }: { children: React.ReactNode }) {
   return (
-    <span
-      className={`inline-flex items-center gap-2.5 text-[12px] uppercase tracking-[0.14em] ${
-        tone === "dark" ? "text-[#C79B63]" : "text-[#9A7442]"
-      }`}
-    >
+    <span className="inline-flex items-center gap-2.5 text-[12px] uppercase tracking-[0.14em] text-[#9A7442]">
       <span className="h-1.5 w-1.5 rotate-45 bg-[#C79B63]" aria-hidden="true" />
       {children}
     </span>
   );
 }
 
-function Meta({ job, tone = "light" }: { job: Job; tone?: "light" | "dark" }) {
-  const c = tone === "dark" ? "text-neutral-300" : "text-neutral-600";
-  const i = "h-4 w-4 text-[#9A7442]";
+function Chip({ icon: Icon, children, strong }: { icon: React.ElementType; children: React.ReactNode; strong?: boolean }) {
   return (
-    <div className={`flex flex-wrap gap-x-5 gap-y-2 text-sm ${c}`}>
-      <span className="inline-flex items-center gap-2">
-        <Briefcase className={i} strokeWidth={1.5} />
-        {job.type}
-      </span>
-      <span className="inline-flex items-center gap-2">
-        <MapPin className={i} strokeWidth={1.5} />
-        {job.location}
-      </span>
-      {job.compensation && (
-        <span className="inline-flex items-center gap-2">
-          <Wallet className={i} strokeWidth={1.5} />
-          {job.compensation}
-        </span>
-      )}
-    </div>
+    <span
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] ${
+        strong ? "bg-[#C79B63]/15 text-[#6E5230]" : "bg-[#171717]/[0.05] text-neutral-700"
+      }`}
+    >
+      <Icon className="h-3.5 w-3.5 text-[#9A7442]" strokeWidth={1.6} />
+      {children}
+    </span>
   );
 }
 
-/** Dark sheet used for the job details and the application form. */
-function Sheet({ open, onClose, children, label }: { open: boolean; onClose: () => void; children: React.ReactNode; label: string }) {
+const typeIcon = (job: Job) => (job.type === "Freelance" ? Clapperboard : Users);
+
+/* ---------------- modal ---------------- */
+
+function Modal({ open, onClose, label, children, wide }: { open: boolean; onClose: () => void; label: string; children: React.ReactNode; wide?: boolean }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -78,7 +67,7 @@ function Sheet({ open, onClose, children, label }: { open: boolean; onClose: () 
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
           />
           <motion.div
             role="dialog"
@@ -88,12 +77,13 @@ function Sheet({ open, onClose, children, label }: { open: boolean; onClose: () 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
-            className="relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden bg-[#171717] text-[#F3EFE7]"
+            className={`relative z-10 max-h-[92vh] w-full overflow-y-auto overscroll-contain bg-[#F8F7F4] text-[#171717] ${wide ? "max-w-6xl" : "max-w-xl"}`}
+            data-lenis-prevent
           >
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-4 top-4 z-10 cursor-pointer p-2 text-neutral-400 transition-colors hover:text-white sm:right-6 sm:top-6"
+              className="absolute right-3 top-3 z-10 cursor-pointer p-2 text-neutral-500 transition-colors hover:text-[#171717] sm:right-5 sm:top-5"
               aria-label="Close"
             >
               <X className="h-5 w-5" strokeWidth={1.5} />
@@ -107,331 +97,254 @@ function Sheet({ open, onClose, children, label }: { open: boolean; onClose: () 
   );
 }
 
-function ApplyForm({ position, onDone }: { position: string; onDone: () => void }) {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", link: "", message: "" });
+/* ---------------- application form ---------------- */
+
+function ApplyForm({ position, compact }: { position: string; compact?: boolean }) {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", portfolio: "", message: "" });
   const [sent, setSent] = useState(false);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
-  const body = [
+  const lines = [
     `Position: ${position}`,
-    `Name: ${form.name}`,
+    `Full name: ${form.name}`,
     `Email: ${form.email}`,
-    `Phone: ${form.phone}`,
-    form.link ? `LinkedIn / Portfolio: ${form.link}` : "",
-    "",
-    form.message,
-    "",
-    "(CV attached)",
-  ]
-    .filter((l, i) => l !== "" || i > 4)
-    .join("\n");
+    `WhatsApp: ${form.phone}`,
+    `Portfolio: ${form.portfolio}`,
+    ...(form.message ? ["", form.message] : []),
+  ].join("\n");
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `Application: ${position} – ${form.name}`;
-    window.location.href = `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(waLink(`Hi Visions Management, I'd like to apply.\n\n${lines}`), "_blank", "noopener");
     setSent(true);
   };
 
+  const mailto = `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${position} – ${form.name}`)}&body=${encodeURIComponent(lines)}`;
   const field =
-    "mt-2 w-full border-b border-white/20 bg-transparent py-2.5 text-[15px] text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-[#C79B63]";
+    "mt-1.5 w-full border border-black/15 bg-white px-3.5 py-2.5 text-[14px] text-[#171717] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#9A7442]";
 
   if (sent) {
     return (
-      <div className="px-6 py-12 sm:px-10 sm:py-14">
-        <Label tone="dark">Almost done</Label>
-        <h2 className="mt-4 text-3xl leading-[1.05] tracking-[-0.02em]">Your email is ready</h2>
-        <p className="mt-4 text-[15px] leading-relaxed text-neutral-300">
-          We opened your email app with your application filled in. Attach your CV (PDF) and press send. If nothing opened,
-          email us at{" "}
-          <a href={`mailto:${CAREERS_EMAIL}`} className="text-[#C79B63] underline underline-offset-4">
+      <div className="py-6">
+        <CheckCircle2 className="h-8 w-8 text-[#9A7442]" strokeWidth={1.5} />
+        <h3 className="mt-4 text-2xl tracking-[-0.01em]">Thank you, {form.name.split(" ")[0] || "there"}!</h3>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+          Your application opened in WhatsApp. Press send there and we&apos;ll get back to you soon. Prefer email? Send it to{" "}
+          <a href={mailto} className="text-[#9A7442] underline underline-offset-4">
             {CAREERS_EMAIL}
-          </a>{" "}
-          or send it on WhatsApp.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a
-            href={waLink(`Hi Visions Management, I'd like to apply.\n\n${body.replace("(CV attached)", "")}`)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-white/25 px-5 py-3 text-sm text-white transition-colors hover:border-[#C79B63] hover:text-[#C79B63]"
-          >
-            Send on WhatsApp <ArrowUpRight className="h-4 w-4" />
           </a>
-          <button type="button" onClick={onDone} className="cursor-pointer px-2 py-3 text-sm text-neutral-400 hover:text-white">
-            Close
-          </button>
-        </div>
+          .
+        </p>
+        <button type="button" onClick={() => setSent(false)} className="mt-5 cursor-pointer text-sm text-neutral-500 underline underline-offset-4 hover:text-[#171717]">
+          Edit application
+        </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-      <div className="flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-8 sm:px-10 sm:pt-10" data-lenis-prevent>
-        <Label tone="dark">Apply now</Label>
-        <h2 className="mt-4 pr-8 text-3xl leading-[1.05] tracking-[-0.02em] sm:text-4xl">{position}</h2>
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <label className="block text-[13px] text-neutral-400">
-            Full name *
-            <input required value={form.name} onChange={set("name")} placeholder="Your name" className={field} />
-          </label>
-          <label className="block text-[13px] text-neutral-400">
-            Email *
-            <input required type="email" value={form.email} onChange={set("email")} placeholder="you@email.com" className={field} />
-          </label>
-          <label className="block text-[13px] text-neutral-400">
-            Phone / WhatsApp *
-            <input required type="tel" value={form.phone} onChange={set("phone")} placeholder="+62 812 3456 7890" className={field} />
-          </label>
-          <label className="block text-[13px] text-neutral-400">
-            LinkedIn or portfolio
-            <input value={form.link} onChange={set("link")} placeholder="https://" className={field} />
-          </label>
-          <label className="block text-[13px] text-neutral-400 sm:col-span-2">
-            Why you&apos;d be a great fit *
-            <textarea required rows={4} value={form.message} onChange={set("message")} placeholder="Tell us a little about yourself and your work" className={`${field} resize-none`} />
-          </label>
-        </div>
-        <p className="mt-6 text-xs leading-relaxed text-neutral-500">
-          Submitting opens your email app with this application filled in, addressed to {CAREERS_EMAIL}. Attach your CV (PDF) before you send it.
-        </p>
+    <form onSubmit={submit}>
+      <h3 className={`tracking-[-0.02em] ${compact ? "text-3xl" : "text-3xl sm:text-[2.2rem]"}`}>Apply Now</h3>
+      <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+        Tell us a bit about yourself and share your portfolio so we can get to know your work better.
+      </p>
+      <div className="mt-6 space-y-4">
+        <label className="block text-[13px] font-medium text-neutral-800">
+          Full Name <span className="text-[#9A7442]">*</span>
+          <input required value={form.name} onChange={set("name")} placeholder="Your full name" className={field} />
+        </label>
+        <label className="block text-[13px] font-medium text-neutral-800">
+          Email Address <span className="text-[#9A7442]">*</span>
+          <input required type="email" value={form.email} onChange={set("email")} placeholder="Your email address" className={field} />
+        </label>
+        <label className="block text-[13px] font-medium text-neutral-800">
+          WhatsApp Number <span className="text-[#9A7442]">*</span>
+          <input required type="tel" value={form.phone} onChange={set("phone")} placeholder="+62 812 3456 7890" className={field} />
+        </label>
+        <label className="block text-[13px] font-medium text-neutral-800">
+          Portfolio Link <span className="text-[#9A7442]">*</span>
+          <span className="relative block">
+            <Link2 className="pointer-events-none absolute left-3.5 top-1/2 mt-[3px] h-4 w-4 -translate-y-1/2 text-neutral-400" strokeWidth={1.6} />
+            <input
+              required
+              value={form.portfolio}
+              onChange={set("portfolio")}
+              placeholder="Google Drive, Behance, Instagram…"
+              className={`${field} pl-10`}
+            />
+          </span>
+        </label>
+        <label className="block text-[13px] font-medium text-neutral-800">
+          Message <span className="font-normal text-neutral-500">(optional)</span>
+          <textarea rows={3} value={form.message} onChange={set("message")} placeholder="Anything else you'd like us to share?" className={`${field} resize-none`} />
+        </label>
       </div>
-      <div className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4 sm:px-10">
-        <button type="button" onClick={onDone} className="cursor-pointer text-[13px] text-neutral-400 hover:text-white">
-          Cancel
-        </button>
-        <button
-          type="submit"
-          className="inline-flex cursor-pointer items-center gap-2 bg-[#C79B63] px-6 py-3 text-sm text-[#171717] transition-colors hover:bg-[#d8ab73]"
-        >
-          Continue to email <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
+      <button
+        type="submit"
+        className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-[#171717] px-6 py-3.5 text-sm text-white transition-colors hover:bg-[#9A7442]"
+      >
+        Submit Application <ArrowRight className="h-4 w-4" />
+      </button>
+      <p className="mt-3 text-center text-xs text-neutral-500">
+        Sends to our WhatsApp (+62 882-3131-9267).{" "}
+        <a href={mailto} className="underline underline-offset-4 hover:text-[#171717]">
+          Or apply by email
+        </a>
+      </p>
     </form>
   );
 }
 
-const steps = [
-  { k: "01", t: "Apply", d: "Send your details, CV and portfolio. It takes five minutes." },
-  { k: "02", t: "Intro chat", d: "A relaxed call or coffee to get to know you and your work." },
-  { k: "03", t: "Small task", d: "A short task close to the real job, so we both know it fits." },
-  { k: "04", t: "Welcome", d: "We sort the details and you start on live projects." },
-];
+/* ---------------- job details ---------------- */
 
-function JobRow({ job, index, open, onToggle, onApply }: { job: Job; index: number; open: boolean; onToggle: () => void; onApply: () => void }) {
+function List({ title, items }: { title: string; items: string[] }) {
   return (
-    <li className="border-b border-black/10">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="group grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-7 text-left sm:grid-cols-[4rem_1fr_auto] sm:py-9"
-      >
-        <span className="text-xs tabular-nums text-[#9A7442]">{String(index + 1).padStart(2, "0")}</span>
-        <span className="min-w-0">
-          <span className="block text-[1.7rem] leading-[1.1] tracking-[-0.02em] text-[#171717] transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-2 sm:text-[2.6rem] lg:text-5xl">
-            {job.title}
-          </span>
-          <span className="mt-3 block">
-            <Meta job={job} />
-          </span>
-        </span>
-        <span
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-500 sm:h-14 sm:w-14 ${
-            open
-              ? "rotate-90 border-[#171717] bg-[#171717] text-white"
-              : "border-black/20 text-[#171717] group-hover:border-[#9A7442] group-hover:bg-[#9A7442] group-hover:text-white"
-          }`}
-          aria-hidden
-        >
-          <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
-        </span>
-      </button>
+    <div>
+      <h3 className="text-lg tracking-[-0.01em]">{title}</h3>
+      <ul className="mt-4 space-y-2.5">
+        {items.map((x) => (
+          <li key={x} className="flex gap-2.5 text-[14px] leading-snug text-neutral-700">
+            <CheckCircle2 className="mt-px h-4 w-4 shrink-0 text-[#9A7442]" strokeWidth={1.6} />
+            {x}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="body"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="grid gap-10 pb-10 sm:pl-20 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <p className="text-[16px] leading-relaxed text-neutral-700">{job.summary}</p>
-                <p className="mt-4 text-xs text-neutral-500">Posted {formatPosted(job.posted)}</p>
-                <button
-                  type="button"
-                  onClick={onApply}
-                  className="mt-6 inline-flex cursor-pointer items-center gap-2 bg-[#171717] px-6 py-3.5 text-sm text-white transition-colors hover:bg-[#9A7442]"
-                >
-                  Apply for this role <ArrowUpRight className="h-4 w-4" />
-                </button>
-              </div>
-              {[
-                ["What you'll do", job.responsibilities],
-                ["What we're looking for", job.requirements],
-              ].map(([title, items]) => (
-                <div key={title as string} className="lg:col-span-4">
-                  <p className="text-[13px] text-neutral-500">{title as string}</p>
-                  <ul className="mt-3 border-t border-black/10">
-                    {(items as string[]).map((x) => (
-                      <li key={x} className="flex gap-3 border-b border-black/10 py-2.5 text-sm text-neutral-800">
-                        <span className="mt-[0.6em] h-px w-3 shrink-0 bg-[#C79B63]" />
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+function JobDetails({ job, onBack }: { job: Job; onBack: () => void }) {
+  const TypeIcon = typeIcon(job);
+  return (
+    <div className="grid lg:grid-cols-[1.45fr_1fr]">
+      <div className="p-6 sm:p-10">
+        <button type="button" onClick={onBack} className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-neutral-500 hover:text-[#171717]">
+          <ArrowLeft className="h-4 w-4" /> Back to Careers
+        </button>
+        <h2 className="mt-6 text-[2.2rem] leading-[1.05] tracking-[-0.02em] sm:text-5xl">{job.title}</h2>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Chip icon={TypeIcon}>{job.typeLong}</Chip>
+          <Chip icon={MapPin}>{job.location}</Chip>
+          {job.pay && (
+            <Chip icon={Wallet} strong={job.payOnCard}>
+              {job.pay}
+            </Chip>
+          )}
+        </div>
+
+        <div className="mt-8 border-b border-black/10 pb-8">
+          <h3 className="text-lg tracking-[-0.01em]">About the Role</h3>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-neutral-700">{job.about}</p>
+        </div>
+
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          <List title="What You'll Be Doing" items={job.doing} />
+          <List title="What We're Looking For" items={job.lookingFor} />
+        </div>
+
+        {job.careerOpportunity && (
+          <div className="mt-10 flex items-center gap-5 bg-[#EFE9DF] p-5 sm:p-6">
+            <Briefcase className="h-6 w-6 shrink-0 text-[#9A7442]" strokeWidth={1.5} />
+            <div className="h-10 w-px bg-black/10" aria-hidden />
+            <div>
+              <p className="text-[15px] text-[#171717]">Career Opportunity</p>
+              <p className="mt-0.5 text-[13px] leading-snug text-neutral-600">Potential to join Visions Management as a permanent team member.</p>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
-    </li>
+      </div>
+
+      <div className="border-t border-black/10 bg-[#EFE9DF]/60 p-6 sm:p-10 lg:border-l lg:border-t-0">
+        <ApplyForm key={job.slug} position={job.title} />
+      </div>
+    </div>
   );
 }
 
-function RolesSection({ onApply }: { onApply: (position: string) => void }) {
+/* ---------------- page sections ---------------- */
+
+function JobCard({ job, onOpen }: { job: Job; onOpen: () => void }) {
+  const TypeIcon = typeIcon(job);
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group flex h-full cursor-pointer flex-col border border-black/10 bg-white/70 p-6 text-left transition-all duration-500 hover:-translate-y-1 hover:border-black/25 hover:bg-white hover:shadow-[0_20px_40px_-25px_rgba(0,0,0,0.35)] sm:p-8"
+    >
+      <h3 className="text-2xl leading-tight tracking-[-0.01em] text-[#171717] sm:text-[1.75rem]">{job.title}</h3>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Chip icon={TypeIcon}>{job.type}</Chip>
+        <Chip icon={MapPin}>{job.location}</Chip>
+      </div>
+      <p className="mt-5 text-[15px] leading-relaxed text-neutral-600">{job.cardSummary}</p>
+      {job.payOnCard && job.pay && (
+        <div className="mt-5">
+          <Chip icon={Wallet} strong>
+            {job.pay}
+          </Chip>
+        </div>
+      )}
+      <span className="mt-auto block w-full pt-8">
+        <span className="flex items-center gap-2 border-t border-black/10 pt-5 text-sm text-[#171717]">
+          View details
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function CareersSection({ onOpenJob, onApply }: { onOpenJob: (j: Job) => void; onApply: () => void }) {
   const open = jobs.filter((j) => j.open !== false);
-  const types = useMemo(() => Array.from(new Set(open.map((j) => j.type))), [open]);
-  const locations = useMemo(() => Array.from(new Set(open.map((j) => j.location))), [open]);
-  const [type, setType] = useState("all");
-  const [location, setLocation] = useState("all");
-  const [expanded, setExpanded] = useState<string | null>(open[0]?.slug ?? null);
-
-  const shown = open.filter((j) => (type === "all" || j.type === type) && (location === "all" || j.location === location));
-  const tabs = [{ k: "all", l: "All roles", n: open.length }, ...types.map((t) => ({ k: t, l: t, n: open.filter((j) => j.type === t).length }))];
-
   return (
-    <section id="open-roles" className="mx-auto max-w-[1360px] px-5 py-20 sm:px-10 sm:py-28">
+    <section className="mx-auto max-w-[1360px] px-5 py-16 sm:px-10 sm:py-24">
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <Label>Open positions</Label>
-          <h2 className="mt-6 text-[2.4rem] leading-[1.05] tracking-[-0.02em] text-[#171717] sm:text-6xl">
-            Find your <span className="text-[#9A7442]">seat</span> at the table
+          <h2 className="mt-5 text-[2.2rem] leading-[1.05] tracking-[-0.02em] text-[#171717] sm:text-5xl">
+            Find your <span className="text-[#9A7442]">role</span>
           </h2>
         </div>
-        {locations.length > 1 && (
-          <div className="lg:col-span-4 lg:col-start-9 lg:flex lg:justify-end">
-            <select
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              aria-label="Location"
-              className="cursor-pointer border-b border-black/20 bg-transparent py-1.5 pr-1 text-sm text-[#171717] outline-none focus:border-[#9A7442]"
-            >
-              <option value="all">All locations</option>
-              {locations.map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
-            </select>
+        <div className="flex items-center gap-5 border border-[#C79B63]/40 bg-[#EFE9DF] p-5 sm:p-6 lg:col-span-6">
+          <Briefcase className="h-7 w-7 shrink-0 text-[#9A7442]" strokeWidth={1.5} />
+          <div className="h-12 w-px shrink-0 bg-black/10" aria-hidden />
+          <div className="grid gap-1 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-6">
+            <p className="text-[17px] leading-tight text-[#171717]">
+              Internship with
+              <br className="hidden sm:block" /> Career Opportunities
+            </p>
+            <p className="text-[13px] leading-relaxed text-neutral-600">
+              Outstanding interns may have the opportunity to continue their career with Visions Management as a permanent team member.
+            </p>
           </div>
-        )}
+        </div>
       </div>
 
-      {open.length > 0 && (
-        <div className="no-scrollbar -mx-5 mt-10 flex gap-x-7 overflow-x-auto whitespace-nowrap border-b border-black/10 px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Contract type">
-          {tabs.map((t) => {
-            const on = type === t.k;
-            return (
-              <button
-                key={t.k}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                onClick={() => setType(t.k)}
-                className={`relative -mb-px shrink-0 cursor-pointer border-b pb-3 text-sm transition-colors ${
-                  on ? "border-[#171717] text-[#171717]" : "border-transparent text-neutral-500 hover:text-neutral-800"
-                }`}
-              >
-                {t.l}
-                <sup className="ml-1 text-[10px] text-[#9A7442]">{t.n}</sup>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {shown.length > 0 ? (
-        <ol>
-          {shown.map((job, i) => (
-            <JobRow
-              key={job.slug}
-              job={job}
-              index={i}
-              open={expanded === job.slug}
-              onToggle={() => setExpanded(expanded === job.slug ? null : job.slug)}
-              onApply={() => onApply(job.title)}
-            />
+      {open.length > 0 ? (
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {open.map((job) => (
+            <JobCard key={job.slug} job={job} onOpen={() => onOpenJob(job)} />
           ))}
-        </ol>
+        </div>
       ) : (
-        <p className="border-b border-black/10 py-10 text-[15px] text-neutral-600">
-          {open.length === 0 ? "There are no open positions right now. Send us an open application below." : "No positions match these filters."}
-        </p>
+        <p className="mt-10 border-y border-black/10 py-10 text-[15px] text-neutral-600">There are no open positions right now.</p>
       )}
-    </section>
-  );
-}
 
-function ProcessSection() {
-  return (
-    <section className="bg-[#EFE9DF]">
-      <div className="mx-auto max-w-[1360px] px-5 py-20 sm:px-10 sm:py-24">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <Label>How we hire</Label>
-            <h2 className="mt-6 text-[2.2rem] leading-[1.05] tracking-[-0.02em] text-[#171717] sm:text-5xl">Simple, quick and human</h2>
-          </div>
-        </div>
-        <ol className="mt-12 grid gap-px bg-black/10 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s) => (
-            <li key={s.k} className="group bg-[#EFE9DF] p-6 transition-colors duration-500 hover:bg-[#171717] sm:p-8">
-              <span className="text-5xl leading-none tracking-[-0.03em] text-[#9A7442] transition-colors group-hover:text-[#C79B63] sm:text-6xl">{s.k}</span>
-              <h3 className="mt-10 text-xl text-[#171717] transition-colors group-hover:text-white sm:text-2xl">{s.t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600 transition-colors group-hover:text-neutral-400">{s.d}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function OpenApplication({ onApply }: { onApply: () => void }) {
-  return (
-    <section className="relative overflow-hidden bg-[#171717] text-[#F3EFE7]">
-      <img
-        src="/projects/membumi/poster-8.jpg"
-        alt=""
-        aria-hidden
-        className="absolute inset-y-0 right-0 hidden h-full w-[42%] object-cover opacity-50 lg:block"
-      />
-      <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-gradient-to-r from-[#171717] to-transparent lg:block" aria-hidden />
-      <div className="relative mx-auto max-w-[1360px] px-5 py-20 sm:px-10 sm:py-28">
-        <div className="max-w-2xl">
-          <Label tone="dark">Open application</Label>
-          <h2 className="mt-6 text-[2.6rem] leading-[1] tracking-[-0.03em] sm:text-7xl">
-            Don&apos;t see the right <span className="text-[#C79B63]">role?</span>
-          </h2>
-          <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-neutral-300">
-            We&apos;re always happy to meet talented people. Send us your CV and tell us how you&apos;d like to work with us.
-          </p>
-          <button
-            type="button"
-            onClick={onApply}
-            className="mt-10 inline-flex cursor-pointer items-center gap-3 bg-[#C79B63] px-7 py-4 text-sm text-[#171717] transition-colors hover:bg-[#d8ab73]"
-          >
-            Send an open application <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
+      <div className="mt-12 grid gap-6 bg-[#171717] p-8 text-[#F3EFE7] sm:mt-16 sm:p-10 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-10">
+        <h2 className="text-3xl leading-[1.05] tracking-[-0.02em] sm:text-4xl">
+          Ready to <span className="text-[#C79B63]">Apply?</span>
+        </h2>
+        <p className="text-[15px] leading-relaxed text-neutral-300 md:border-l md:border-white/15 md:pl-10">
+          Send us your application, CV, and portfolio link. We&apos;d love to hear from you.
+        </p>
+        <button
+          type="button"
+          onClick={onApply}
+          className="inline-flex cursor-pointer items-center justify-center gap-2 bg-[#C79B63] px-7 py-3.5 text-sm text-[#171717] transition-colors hover:bg-[#d8ab73]"
+        >
+          Apply Now <ArrowRight className="h-4 w-4" />
+        </button>
       </div>
     </section>
   );
@@ -440,7 +353,8 @@ function OpenApplication({ onApply }: { onApply: () => void }) {
 export default function CareersPage() {
   const [projectModalOpen, setProjectModalOpen] = useState(false);
   const [talentModalOpen, setTalentModalOpen] = useState(false);
-  const [applyFor, setApplyFor] = useState<string | null>(null);
+  const [job, setJob] = useState<Job | null>(null);
+  const [general, setGeneral] = useState(false);
 
   const sections = [
     {
@@ -449,17 +363,20 @@ export default function CareersPage() {
       noPadding: true,
       component: (
         <PageHeroBanner
-          category="JOIN US"
-          title="Careers at"
-          highlightTitle="Visions"
-          subtitle="We're a small team connecting brands, businesses and communities across Bali. If you want your work to matter from day one, build it with us."
+          category="CAREERS"
+          title="Join Our"
+          highlightTitle="Team."
+          subtitle="We're looking for creative, curious, and motivated individuals to work with us. Whether you're a university student or a fresh graduate, this is an opportunity to gain real-world experience, develop your skills, and build your portfolio through hands-on projects."
           imageUrl="https://images.unsplash.com/photo-1596483941348-cb6d15e0fd60?auto=format&fit=crop&q=80&w=1920"
         />
       ),
     },
-    { id: "careers", bgClassName: "bg-[#F8F7F4]", noPadding: true, component: <RolesSection onApply={setApplyFor} /> },
-    { id: "process", bgClassName: "bg-[#EFE9DF]", noPadding: true, component: <ProcessSection /> },
-    { id: "open-application", bgClassName: "bg-[#171717]", noPadding: true, component: <OpenApplication onApply={() => setApplyFor(OPEN_APPLICATION)} /> },
+    {
+      id: "careers",
+      bgClassName: "bg-[#F8F7F4]",
+      noPadding: true,
+      component: <CareersSection onOpenJob={setJob} onApply={() => setGeneral(true)} />,
+    },
     {
       id: "contact",
       bgClassName: "bg-[#171717]",
@@ -482,9 +399,19 @@ export default function CareersPage() {
             </ParallaxFlowSection>
           ))}
         </div>
-        <Sheet open={!!applyFor} onClose={() => setApplyFor(null)} label="Apply now">
-          {applyFor && <ApplyForm key={applyFor} position={applyFor} onDone={() => setApplyFor(null)} />}
-        </Sheet>
+
+        <Modal open={!!job} onClose={() => setJob(null)} label={job?.title ?? "Job details"} wide>
+          {job && <JobDetails job={job} onBack={() => setJob(null)} />}
+        </Modal>
+        <Modal open={general} onClose={() => setGeneral(false)} label="Apply now">
+          <div className="p-6 sm:p-10">
+            <Label>{OPEN_APPLICATION}</Label>
+            <div className="mt-4">
+              <ApplyForm position={OPEN_APPLICATION} compact />
+            </div>
+          </div>
+        </Modal>
+
         <ProjectModal isOpen={projectModalOpen} onClose={() => setProjectModalOpen(false)} />
         <TalentModal isOpen={talentModalOpen} onClose={() => setTalentModalOpen(false)} />
       </main>

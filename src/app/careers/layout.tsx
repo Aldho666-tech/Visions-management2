@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Join Visions Management in Bali. See open positions in social media, content production and partnership management, or send an open application.",
+    "Join Visions Management in Bali. Internships in social media and photography, and freelance production roles for students, fresh graduates and creatives.",
   alternates: { canonical: "/careers" },
   openGraph: {
     title: "Careers | Visions Management",
