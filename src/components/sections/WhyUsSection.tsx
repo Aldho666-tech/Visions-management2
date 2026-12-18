@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { SectionLabel } from "@/components/home/ui";
 import { LineReveal, RowReveal } from "@/components/home/motion";
 
 const cards = [
@@ -27,17 +26,14 @@ export default function WhyUsSection() {
     <section id="why-us" className="bg-[#F3EFE7] py-24 text-[#171717] sm:py-32">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <SectionLabel tone="dark">Our advantage</SectionLabel>
-          </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-7">
             <LineReveal
               as="h2"
               className="text-[2.4rem] leading-[1.05] tracking-[-0.02em] sm:text-6xl"
               segments={[{ t: "Why Brands Choose, " }, { t: "VISIONS.", gold: true }]}
             />
           </div>
-          <div className="lg:col-span-4 lg:pt-3">
+          <div className="lg:col-span-4 lg:col-start-9 lg:pt-3">
             <LineReveal
               as="p"
               className="text-[15px] leading-relaxed text-neutral-600"

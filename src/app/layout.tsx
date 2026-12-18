@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
+import { CreatorPackagePopup } from "@/components/CreatorPackage";
 import { SITE_URL, SITE_NAME, OG_IMAGE } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body className="bg-[#F8F7F4] text-[#171717]">
         {children}
         <WhatsAppFloat />
+        <CreatorPackagePopup />
       </body>
     </html>
   );

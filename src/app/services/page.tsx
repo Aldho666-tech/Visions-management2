@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import ParallaxFlowSection from "@/components/ui/ParallaxFlowSection";
 import PageHeroBanner from "@/components/ui/PageHeroBanner";
 import ServicesSection from "@/components/sections/ServicesSection";
+import { CreatorPackageSection } from "@/components/CreatorPackage";
 import WhyUsSection from "@/components/sections/WhyUsSection";
 import PreviousProjectsSection from "@/components/sections/PreviousProjectsSection";
 import CtaSection from "@/components/sections/CtaSection";
@@ -44,6 +45,12 @@ export default function ServicesPage() {
       bgClassName: "bg-[#171717]",
       noPadding: true,
       component: <ServicesSection onOpenProjectModal={handleOpenProjectModal} />,
+    },
+    {
+      id: "creator-package",
+      bgClassName: "bg-[#171717]",
+      noPadding: true,
+      component: <CreatorPackageSection />,
     },
     {
       id: "previous-projects",

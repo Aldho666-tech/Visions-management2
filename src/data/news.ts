@@ -107,8 +107,8 @@ export const events: EventItem[] = [
       "All painting materials and kits provided",
       "A relaxed and creative afternoon for adults",
     ],
-    image: "https://images.unsplash.com/photo-1772485719348-761b3c608eef?auto=format&fit=crop&q=80&w=1200",
-    imageCredit: "Photo: Unsplash",
+    image: "/images/events/pottery-membumi.jpg",
+    imageCredit: "Photo: Membumi Project",
   },
   {
     slug: "yoga-and-journaling",

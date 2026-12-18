@@ -3,7 +3,7 @@
 import React from "react";
 import Reveal from "@/components/ui/GsapSlideUpText";
 import PartnerLogoLoop from "@/components/ui/PartnerLogoLoop";
-import { partnerLogos } from "@/data/partners";
+import { clientLogos, partnerOnlyLogos } from "@/data/partners";
 import { SectionLabel } from "./ui";
 import { LineReveal } from "./motion";
 
@@ -37,8 +37,8 @@ export default function HomePartners() {
       </div>
 
       <div className="mt-16 space-y-6 sm:mt-20">
-        <PartnerLogoLoop logos={partnerLogos} speed={60} direction="left" />
-        <PartnerLogoLoop logos={[...partnerLogos].reverse()} speed={45} direction="right" />
+        <PartnerLogoLoop logos={clientLogos} speed={60} direction="left" />
+        <PartnerLogoLoop logos={partnerOnlyLogos} speed={45} direction="right" />
       </div>
     </section>
   );

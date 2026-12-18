@@ -2,7 +2,7 @@
 
 import React from "react";
 import PartnerLogoLoop from "@/components/ui/PartnerLogoLoop";
-import { partnerLogos } from "@/data/partners";
+import { clientLogos, partnerOnlyLogos } from "@/data/partners";
 import { SectionLabel } from "@/components/home/ui";
 
 interface PartnersSectionProps {
@@ -10,8 +10,6 @@ interface PartnersSectionProps {
 }
 
 export default function PartnersSection({ hideHeader = false }: PartnersSectionProps) {
-  const brandLogos = partnerLogos;
-
   return (
     <section id="partners" className={`overflow-hidden bg-[#171717] text-[#F3EFE7] ${hideHeader ? "pb-16 pt-2 sm:pb-24 sm:pt-4" : "py-20 sm:py-28"}`}>
       {!hideHeader && (
@@ -20,8 +18,8 @@ export default function PartnersSection({ hideHeader = false }: PartnersSectionP
         </div>
       )}
       <div className="space-y-8">
-        <PartnerLogoLoop logos={brandLogos} speed={65} direction="left" />
-        <PartnerLogoLoop logos={[...brandLogos].reverse()} speed={50} direction="right" />
+        <PartnerLogoLoop logos={clientLogos} speed={65} direction="left" />
+        <PartnerLogoLoop logos={partnerOnlyLogos} speed={50} direction="right" />
       </div>
     </section>
   );
